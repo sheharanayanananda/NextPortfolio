@@ -1,7 +1,7 @@
 import { MapPin, Download, AtSign, Linkedin, Github } from "lucide-react";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
-import SlateShowcaseLazy from "./components/SlateShowcaseLazy";
+import AristotleShowcaseLazy from "./components/AristotleShowcaseLazy";
 import TypingGreeting from "./components/TypingGreeting";
 import ProjectsShowcase from "./components/ProjectsShowcase";
 import MorningSkyHero from "./components/MorningSkyHero";
@@ -160,7 +160,7 @@ export default function Home() {
         </section>
       </main>
 
-      <SlateShowcaseLazy />
+      <AristotleShowcaseLazy />
 
       {/* Main Container for rest of projects & experience */}
       <main className="flex flex-col w-full px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 py-0 gap-0 md:pt-6 md:pt-8 md:gap-16 lg:gap-20 xl:gap-24 2xl:gap-25">
