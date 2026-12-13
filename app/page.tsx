@@ -125,13 +125,10 @@ export default function Home() {
           id="about"
           className="relative z-10 flex flex-col items-center text-center max-w-5xl mx-auto gap-12 pt-16 md:pt-20 pb-16 md:pb-24 scroll-mt-[69px]"
         >
-          <div className="flex flex-col items-center gap-4 mb-4">
-            <h2 className="font-sans-anthropic text-lg font-bold tracking-widest uppercase text-[var(--text-secondary)]">
-              BIO
+          <div className="flex flex-col items-center mb-4">
+            <h2 className="font-serif-anthropic text-4xl font-normal text-[var(--text-charcoal)] leading-[1.1]">
+              ABOUT
             </h2>
-            <div className="font-serif-anthropic text-4xl font-normal text-[var(--text-charcoal)] leading-[1.1]">
-              ETHOS & STACK
-            </div>
           </div>
 
           <div className="space-y-8 text-xl leading-[1.7] text-[var(--text-secondary)]/80 font-sans-anthropic max-w-3xl mx-auto font-normal">
@@ -170,13 +167,10 @@ export default function Home() {
         {/* EXPERIENCE TIMELINE */}
         <section id="experience" className="py-16 md:py-0 md:pt-24 space-y-16 scroll-mt-[69px] content-visibility-auto">
           {/* Header */}
-          <div className="flex flex-col items-center gap-4 mb-12 text-center max-w-3xl mx-auto">
-            <h2 className="font-sans-anthropic text-lg font-bold tracking-widest uppercase text-[var(--text-secondary)]">
-              JOURNEY
+          <div className="flex flex-col items-center mb-12 text-center max-w-3xl mx-auto">
+            <h2 className="font-serif-anthropic text-3xl md:text-4xl font-normal text-[var(--text-charcoal)] leading-[1.1]">
+              EXPERIENCE
             </h2>
-            <div className="font-serif-anthropic text-3xl md:text-4xl font-normal text-[var(--text-charcoal)] leading-[1.1]">
-              PROFESSIONAL PATH
-            </div>
           </div>
 
           <div className="max-w-3xl mx-auto relative pl-8 space-y-14 py-4">
@@ -433,13 +427,10 @@ export default function Home() {
         {/* EDUCATION SECTION */}
         <section id="education" className="py-16 md:py-0 md:pt-24 space-y-16 scroll-mt-[69px] content-visibility-auto">
           {/* Header */}
-          <div className="flex flex-col items-center gap-4 mb-12 text-center max-w-3xl mx-auto">
-            <h2 className="font-sans-anthropic text-lg font-bold tracking-widest uppercase text-[var(--text-secondary)]">
-              ACADEMIA
+          <div className="flex flex-col items-center mb-12 text-center max-w-3xl mx-auto">
+            <h2 className="font-serif-anthropic text-3xl md:text-4xl font-normal text-[var(--text-charcoal)] leading-[1.1]">
+              EDUCATION
             </h2>
-            <div className="font-serif-anthropic text-3xl md:text-4xl font-normal text-[var(--text-charcoal)] leading-[1.1]">
-              STUDIES &amp; DEGREES
-            </div>
           </div>
 
           <div className="max-w-3xl mx-auto relative pl-8 space-y-14 py-4">
@@ -760,13 +751,10 @@ export default function Home() {
         {/* UPDATES SECTION */}
         <section id="updates" className="pt-16 pb-4 md:pt-24 md:pb-4 space-y-16 scroll-mt-[69px] content-visibility-auto">
           {/* Header */}
-          <div className="flex flex-col items-center gap-4 mb-12 text-center max-w-3xl mx-auto">
-            <h2 className="font-sans-anthropic text-lg font-bold tracking-widest uppercase text-[var(--text-secondary)]">
-              JOURNAL
+          <div className="flex flex-col items-center mb-12 text-center max-w-3xl mx-auto">
+            <h2 className="font-serif-anthropic text-3xl md:text-4xl font-normal text-[var(--text-charcoal)] leading-[1.1]">
+              UPDATES
             </h2>
-            <div className="font-serif-anthropic text-3xl md:text-4xl font-normal text-[var(--text-charcoal)] leading-[1.1]">
-              ONGOING ENDEAVORS
-            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8 max-w-7xl xl:max-w-[1400px] mx-auto p-2 pt-6 pb-2 items-stretch justify-center">

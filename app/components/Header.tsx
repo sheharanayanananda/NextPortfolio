@@ -52,12 +52,12 @@ export default function Header() {
 
   const menuItems = [
     { label: "Intro", href: "/#hero" },
-    { label: "Bio", href: "/#about" },
+    { label: "About", href: "/#about" },
     { label: "Slate", href: "/slate" },
-    { label: "Craft", href: "/#projects" },
-    { label: "Journey", href: "/#experience" },
-    { label: "Academia", href: "/#education" },
-    { label: "Journal", href: "/#updates" },
+    { label: "Projects", href: "/#projects" },
+    { label: "Experience", href: "/#experience" },
+    { label: "Education", href: "/#education" },
+    { label: "Updates", href: "/#updates" },
   ];
 
   const isLightText = scrollProgress < 0.5 && !isOpen;
