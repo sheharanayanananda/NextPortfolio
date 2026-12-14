@@ -17,20 +17,31 @@ export default function Home() {
         id="hero"
         className="relative flex-1 min-h-screen -mt-[69px] pt-[69px] pb-16 md:pb-20 flex items-center w-full px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 scroll-mt-[69px] bg-[var(--bg-warm)] overflow-hidden"
       >
-        {/* Right-bottom aligned Nordic Globe */}
-        <img
-          src="/nordic_globe_hero.png"
-          alt=""
+        {/* Right-bottom aligned Nordic Globe with locked Tampere ping */}
+        <div
           aria-hidden="true"
-          className="hidden lg:block absolute right-0 bottom-0 h-[80%] w-auto opacity-80 pointer-events-none select-none z-0"
+          className="hidden sm:block absolute right-0 bottom-0 sm:w-[72vw] lg:w-auto lg:h-[80%] aspect-[3/2] opacity-80 pointer-events-none select-none z-0"
           style={{
             maskImage:
               "linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0.55) 82%, rgba(0,0,0,0) 100%)",
             WebkitMaskImage:
               "linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0.55) 82%, rgba(0,0,0,0) 100%)",
           }}
-          draggable={false}
-        />
+        >
+          <img
+            src="/nordic_globe_hero.png"
+            alt=""
+            className="w-full h-full object-contain"
+            draggable={false}
+          />
+          <span
+            className="absolute -translate-x-1/2 -translate-y-1/2 flex h-3 w-3"
+            style={{ left: "49.5%", top: "62.5%" }}
+          >
+            <span className="animate-blinker-glow absolute inline-flex h-full w-full rounded-full bg-[var(--accent-rust)] opacity-75" />
+            <span className="relative inline-flex rounded-full h-3 w-3 bg-[var(--accent-rust)] ring-2 ring-[#faf9f5]/80" />
+          </span>
+        </div>
 
         {/* Letters and text typography */}
         <div className="relative z-10 w-full max-w-4xl py-12 md:py-20 flex flex-col gap-3">
