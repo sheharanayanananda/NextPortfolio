@@ -758,24 +758,20 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8 max-w-7xl xl:max-w-[1400px] mx-auto p-2 pt-6 pb-2 items-stretch justify-center">
-            {/* Card 1: Slate Genesis */}
-            <a
-              href="/slate?v=genesis"
-              className="flex flex-col justify-between border border-[var(--border-light)]/40 bg-[var(--card-bg)] p-6 md:p-8 lg:p-10 rounded-3xl shadow-[0_2px_16px_rgba(20,20,19,0.04)] hover:shadow-[0_8px_24px_rgba(20,20,19,0.07)] hover:border-[var(--text-secondary)]/30 hover:bg-[var(--card-hover-bg)]/20 transition-all duration-300 group cursor-pointer"
-            >
+            {/* Card 1: Aristotle */}
+            <div className="flex flex-col justify-between border border-[var(--border-light)]/40 bg-[var(--card-bg)] p-6 md:p-8 lg:p-10 rounded-3xl shadow-[0_2px_16px_rgba(20,20,19,0.04)] hover:shadow-[0_8px_24px_rgba(20,20,19,0.07)] hover:border-[var(--text-secondary)]/30 hover:bg-[var(--card-hover-bg)]/20 transition-all duration-300 group">
               <div className="space-y-4">
                 <h3 className="font-serif-anthropic text-2xl font-normal text-[var(--text-charcoal)] group-hover:text-[var(--accent-rust)] transition-colors duration-300">
-                  Slate Genesis
+                  Aristotle
                 </h3>
                 <p className="text-base text-[var(--text-charcoal)]/90 leading-relaxed font-serif-anthropic">
-                  Intelligent notes app for iOS built with SwiftUI, featuring a hybrid block canvas, 3 tuned Ollama streaming tiers (Flash, Creative, Pro), offline KaTeX math, and emerging GenUI widgets.
+                  A native macOS app for typing math and Greek symbols anywhere. Hit Option + Space to open a floating palette, search by name, and drop the symbol straight into any app.
                 </p>
               </div>
-              <div className="pt-6 font-mono-anthropic text-xs text-[var(--accent-rust)] flex items-center gap-1.5 group-hover:underline">
-                <span>Explore Version</span>
-                <span aria-hidden="true">&rarr;</span>
+              <div className="pt-6 font-mono-anthropic text-[11px] text-[var(--text-secondary)]/70">
+                macOS &middot; SwiftUI &middot; Coming Soon
               </div>
-            </a>
+            </div>
 
             {/* Card 2: TAMK / Finland (Highlighted) */}
             <div className="flex flex-col justify-between border border-[#749bd0]/30 bg-[#749bd0]/10 p-6 md:p-8 lg:p-10 rounded-3xl shadow-[0_2px_16px_rgba(20,20,19,0.04)] hover:shadow-[0_8px_24px_rgba(20,20,19,0.07)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#749bd0]/60 group">
@@ -796,11 +792,11 @@ export default function Home() {
                   Finnish Fluency
                 </h3>
                 <p className="text-base text-[var(--text-charcoal)]/90 leading-relaxed font-serif-anthropic">
-                  Actively improving Finnish language skills through TAMK language courses, Finnish YouTube immersion channels, and daily Duolingo practice.
+                  Finished the Suomen kieli 1 course at TAMK and now preparing to take the YKI test in April, keeping up daily practice through Finnish YouTube and Duolingo.
                 </p>
               </div>
               <div className="pt-6 font-mono-anthropic text-[11px] text-[var(--text-secondary)]/70">
-                Suomen kieli &middot; Daily Practice
+                Suomen kieli &middot; YKI Test in April
               </div>
             </div>
 
