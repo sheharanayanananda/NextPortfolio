@@ -7,38 +7,23 @@ import { usePathname } from "next/navigation";
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
-
-  const handleToggle = () => {
-    setIsOpen(!isOpen);
-    if (!hasOpened) setHasOpened(true);
-  };
 
   useEffect(() => {
     if (pathname !== "/") {
-      setScrollProgress(1);
+      setIsScrolled(true);
       return;
     }
 
     const handleScroll = () => {
       const hero = document.getElementById("hero");
       if (!hero) {
-        setScrollProgress(1);
+        setIsScrolled(window.scrollY > 20);
         return;
       }
-
       const rect = hero.getBoundingClientRect();
-      // Keep header completely transparent with white text while anywhere in the hero section.
-      // The blue sky background diffuses smoothly from the end of hero into the bio section.
-      // Transition only when the blue sky has scrolled away and the ivory background reaches the header.
-      const transitionStart = -200; // hero bottom has scrolled 200px past the top
-      const transitionEnd = -320;   // completed over 120px of scrolling
-      const progress = Math.min(
-        Math.max((transitionStart - rect.bottom) / (transitionStart - transitionEnd), 0),
-        1
-      );
-      setScrollProgress(progress);
+      setIsScrolled(rect.bottom <= 100);
     };
 
     handleScroll();
@@ -50,6 +35,11 @@ export default function Header() {
     };
   }, [pathname]);
 
+  const handleToggle = () => {
+    setIsOpen(!isOpen);
+    if (!hasOpened) setHasOpened(true);
+  };
+
   const menuItems = [
     { label: "Intro", href: "/#hero" },
     { label: "About", href: "/#about" },
@@ -60,22 +50,13 @@ export default function Header() {
     { label: "Updates", href: "/#updates" },
   ];
 
-  const isLightText = scrollProgress < 0.5 && !isOpen;
-  const bgOpacity = scrollProgress * 0.85;
-  const borderOpacity = scrollProgress * 0.12;
-  const shadowOpacity = scrollProgress * 0.04;
+  const bgOpacity = 0.85;
+  const borderOpacity = isScrolled || isOpen ? 0.12 : 0;
+  const shadowOpacity = isScrolled || isOpen ? 0.04 : 0;
 
-  const logoClass = isLightText
-    ? "text-[#faf9f5] hover:text-white"
-    : "text-[var(--text-charcoal)] hover:text-[var(--accent-rust)]";
-
-  const navLinkClass = isLightText
-    ? "text-[#faf9f5]/85 hover:text-[#faf9f5] underline-hover"
-    : "text-[var(--color-cloud-dark)] hover:text-[var(--text-charcoal)] underline-hover";
-
-  const hamburgerClass = isLightText
-    ? "text-[#faf9f5] hover:text-white"
-    : "text-[var(--text-charcoal)] hover:text-[var(--accent-rust)]";
+  const logoClass = "text-[var(--text-charcoal)] hover:text-[var(--accent-rust)]";
+  const navLinkClass = "text-[var(--color-cloud-dark)] hover:text-[var(--text-charcoal)] underline-hover";
+  const hamburgerClass = "text-[var(--text-charcoal)] hover:text-[var(--accent-rust)]";
 
   return (
     <header

@@ -25,6 +25,10 @@ export interface DuskEarthProps {
   className?: string;
   /** Diameter in pixels */
   size?: number;
+  /** Image source path */
+  src?: string;
+  /** Whether to show atmospheric blue bloom and rim */
+  bloom?: boolean;
 }
 
 const VS_SOURCE = `
@@ -44,6 +48,7 @@ const FS_SOURCE = `
   uniform float uPhase;
   uniform float uSunAngle;
   uniform float uOpacity;
+  uniform float uBloom;
 
   void main() {
     vec2 p = vUv * 2.0 - 1.0;
@@ -74,10 +79,10 @@ const FS_SOURCE = `
     float t = clamp((dot_sphere - (-0.18)) / (0.32 - (-0.18)), 0.0, 1.0);
     float terminator = t * t * (3.0 - 2.0 * t);
 
-    // Subtle atmospheric blue Fresnel rim on the sunlit limb
+    // Subtle atmospheric blue Fresnel rim on the sunlit limb (only when bloom is enabled)
     float fresnel = pow(1.0 - max(0.0, N.z), 3.2);
     vec3 atmoColor = vec3(0.42, 0.70, 0.98);
-    vec3 finalRgb = mix(tex.rgb, atmoColor, fresnel * 0.42 * terminator);
+    vec3 finalRgb = mix(tex.rgb, atmoColor, fresnel * 0.42 * terminator * uBloom);
 
     // Sub-pixel smooth antialiased outer limb
     float limb = clamp((1.0 - dist) / 0.014, 0.0, 1.0);
@@ -94,6 +99,8 @@ export default function DuskEarth({
   opacity = 0.92,
   className = "",
   size,
+  src = "/earth_eu.png",
+  bloom = true,
 }: DuskEarthProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [useFallback, setUseFallback] = useState(false);
@@ -164,11 +171,12 @@ export default function DuskEarth({
     const uPhase = gl.getUniformLocation(program, "uPhase");
     const uSunAngle = gl.getUniformLocation(program, "uSunAngle");
     const uOpacity = gl.getUniformLocation(program, "uOpacity");
+    const uBloom = gl.getUniformLocation(program, "uBloom");
     const uTexture = gl.getUniformLocation(program, "uTexture");
 
     const texture = gl.createTexture();
     const image = new Image();
-    image.src = "/earth_eu.png";
+    image.src = src;
 
     let cancelled = false;
 
@@ -192,6 +200,7 @@ export default function DuskEarth({
       gl.uniform1f(uPhase, phase);
       gl.uniform1f(uSunAngle, (angle * Math.PI) / 180);
       gl.uniform1f(uOpacity, opacity);
+      gl.uniform1f(uBloom, bloom ? 1.0 : 0.0);
 
       gl.drawArrays(gl.TRIANGLES, 0, 6);
     };
@@ -208,7 +217,7 @@ export default function DuskEarth({
       gl.deleteShader(fs);
       gl.deleteBuffer(buffer);
     };
-  }, [phase, angle, opacity]);
+  }, [phase, angle, opacity, src, bloom]);
 
   const style: React.CSSProperties = size
     ? { width: size, height: size }
@@ -220,27 +229,31 @@ export default function DuskEarth({
       style={style}
     >
       {/* Atmospheric bloom */}
-      <div
-        aria-hidden="true"
-        className="absolute -inset-6 rounded-full pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle at 65% 35%, rgba(116, 155, 208, 0.45) 0%, rgba(158, 197, 255, 0.22) 45%, rgba(158, 197, 255, 0) 72%)",
-          filter: "blur(18px)",
-        }}
-      />
+      {bloom && (
+        <div
+          aria-hidden="true"
+          className="absolute -inset-6 rounded-full pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(circle at 65% 35%, rgba(116, 155, 208, 0.45) 0%, rgba(158, 197, 255, 0.22) 45%, rgba(158, 197, 255, 0) 72%)",
+            filter: "blur(18px)",
+          }}
+        />
+      )}
       {!useFallback ? (
         <canvas
           ref={canvasRef}
           width={512}
           height={512}
-          className="relative w-full h-full object-contain drop-shadow-[0_0_24px_rgba(116,155,208,0.38)]"
-          aria-label="Earth showing Europe with moon-phase shading"
+          className={`relative w-full h-full object-contain ${
+            bloom ? "drop-shadow-[0_0_24px_rgba(116,155,208,0.38)]" : ""
+          }`}
+          aria-label="Earth"
         />
       ) : (
         <img
-          src="/earth_eu.png"
-          alt="Earth showing Europe"
+          src={src}
+          alt="Earth"
           className="w-full h-full object-contain rounded-full"
           style={{ opacity }}
           draggable={false}

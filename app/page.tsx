@@ -4,10 +4,6 @@ import Header from "./components/Header";
 import AristotleShowcaseLazy from "./components/AristotleShowcaseLazy";
 import TypingGreeting from "./components/TypingGreeting";
 import ProjectsShowcase from "./components/ProjectsShowcase";
-import MorningSkyHero from "./components/MorningSkyHero";
-import FallingAsteroids from "./components/FallingAsteroids";
-import DuskMoon from "./components/DuskMoon";
-import TreeBranches from "./components/TreeBranches";
 import { HIRE_MAILTO_URL } from "./lib/email";
 
 export default function Home() {
@@ -19,45 +15,57 @@ export default function Home() {
       {/* HERO / WELCOME SECTION */}
       <section
         id="hero"
-        className="relative flex-1 min-h-screen -mt-[69px] pt-[69px] pb-16 md:pb-20 flex items-center w-full px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 scroll-mt-[69px] bg-[#749bd0]"
+        className="relative flex-1 min-h-screen -mt-[69px] pt-[69px] pb-16 md:pb-20 flex items-center w-full px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 scroll-mt-[69px] bg-[var(--bg-warm)] overflow-hidden"
       >
-        {/* Layer 1: Moon (Furthest celestial body in deep space) */}
-        <div className="absolute top-24 sm:top-28 md:top-32 lg:top-36 right-8 sm:right-14 md:right-20 lg:right-28 xl:right-36 z-[1] pointer-events-none select-none">
-          <DuskMoon
-            phase={0.76}
-            angle={-45}
-            opacity={0.72}
-            className="w-[110px] h-[110px] sm:w-[140px] sm:h-[140px] md:w-[180px] md:h-[180px] lg:w-[210px] lg:h-[210px]"
-          />
-        </div>
+        {/* Right-bottom aligned Nordic Globe */}
+        <img
+          src="/nordic_globe_hero.png"
+          alt=""
+          aria-hidden="true"
+          className="hidden lg:block absolute right-0 bottom-0 h-[80%] w-auto opacity-80 pointer-events-none select-none z-0"
+          style={{
+            maskImage:
+              "linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0.55) 82%, rgba(0,0,0,0) 100%)",
+            WebkitMaskImage:
+              "linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0.55) 82%, rgba(0,0,0,0) 100%)",
+          }}
+          draggable={false}
+        />
 
-        {/* Layer 2: Shooting stars / Meteors (Atmospheric entry in upper mesosphere, in front of moon) */}
-        <FallingAsteroids className="z-[2]" />
-
-        {/* Layer 3: Atmosphere / Morning Blue Sky background */}
-        <MorningSkyHero />
-
-        {/* Layer 4: Tree branches (Foreground natural bokeh framing) */}
-        <TreeBranches />
-
-        {/* Layer 5: Letters and text typography */}
+        {/* Letters and text typography */}
         <div className="relative z-10 w-full max-w-4xl py-12 md:py-20 flex flex-col gap-3">
           <div className="flex flex-col gap-8">
-            <div className="font-mono-anthropic text-[1.25rem] md:text-[1.5rem] lg:text-[1.75rem] xl:text-[2rem] 2xl:text-[2.25rem] font-semibold tracking-tight text-[#faf9f5]/85 flex items-center flex-wrap">
+            <div className="relative font-mono-anthropic text-[1.25rem] md:text-[1.5rem] lg:text-[1.75rem] xl:text-[2rem] 2xl:text-[2.25rem] font-semibold tracking-tight text-[var(--text-charcoal)]/85 flex items-center flex-wrap w-fit">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-x-16 -inset-y-8 bg-[radial-gradient(closest-side,rgba(250,249,245,0.95)_0%,rgba(250,249,245,0.75)_45%,rgba(250,249,245,0.28)_75%,rgba(250,249,245,0)_100%)] pointer-events-none -z-10"
+              />
               <TypingGreeting />
               <span className="ml-3">I'm</span>
             </div>
-            <h1 className="font-serif-anthropic text-[4.5rem] md:text-[5.5rem] lg:text-[7rem] xl:text-[8.5rem] 2xl:text-[11.5rem] font-normal leading-[1.05] text-[#faf9f5]">
+            <h1 className="relative font-serif-anthropic text-[4.5rem] md:text-[5.5rem] lg:text-[7rem] xl:text-[8.5rem] 2xl:text-[11.5rem] font-normal leading-[1.05] text-[var(--text-charcoal)] w-fit">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-x-20 -inset-y-10 bg-[radial-gradient(closest-side,rgba(250,249,245,0.95)_0%,rgba(250,249,245,0.75)_45%,rgba(250,249,245,0.28)_75%,rgba(250,249,245,0)_100%)] pointer-events-none -z-10"
+              />
               Thineth
             </h1>
           </div>
 
-          <p className="font-sans-anthropic text-xl text-[#faf9f5]/90 leading-[1.7] font-normal max-w-md lg:max-w-lg xl:max-w-xl 2xl:max-w-2xl mt-7">
+          <p className="relative font-sans-anthropic text-xl text-[var(--text-secondary)] leading-[1.7] font-normal max-w-md lg:max-w-lg xl:max-w-xl 2xl:max-w-2xl mt-7">
+            <span
+              aria-hidden="true"
+              className="absolute -inset-x-20 -inset-y-10 bg-[radial-gradient(closest-side,rgba(250,249,245,0.95)_0%,rgba(250,249,245,0.78)_48%,rgba(250,249,245,0.32)_76%,rgba(250,249,245,0)_100%)] pointer-events-none -z-10"
+            />
             Building apps that people love to use. Software Engineer and student at TAMK crafting fast mobile apps, simple web tools, and reliable real-time systems with care.
           </p>
 
           {/* Inline contact icons: universal across all breakpoints */}
-          <div className="flex items-center gap-6 mt-6 text-[#faf9f5]">
+          <div className="relative flex items-center gap-6 mt-6 text-[var(--text-charcoal)] w-fit">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-x-16 -inset-y-8 bg-[radial-gradient(closest-side,rgba(250,249,245,0.95)_0%,rgba(250,249,245,0.75)_45%,rgba(250,249,245,0.28)_75%,rgba(250,249,245,0)_100%)] pointer-events-none -z-10"
+            />
             <a
               href={HIRE_MAILTO_URL}
               data-contact-trigger="true"
@@ -87,7 +95,11 @@ export default function Home() {
           </div>
 
           <div className="flex flex-col gap-10 mt-6">
-            <div className="flex items-center gap-2 text-[#faf9f5]/85">
+            <div className="relative flex items-center gap-2 text-[var(--text-charcoal)]/75 w-fit">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-x-8 -inset-y-4 bg-[radial-gradient(ellipse_at_center,rgba(250,249,245,0.95)_0%,rgba(250,249,245,0.72)_50%,rgba(250,249,245,0)_80%)] pointer-events-none -z-10"
+              />
               <MapPin className="w-5 h-5 flex-shrink-0" />
               <span className="font-mono-anthropic tracking-tight">Tampere, Finland</span>
             </div>
@@ -95,7 +107,7 @@ export default function Home() {
             <a
               href={HIRE_MAILTO_URL}
               data-contact-trigger="true"
-              className="inline-flex w-fit items-center gap-4 bg-[#faf9f5] text-[#141413] hover:bg-white px-6 py-4 rounded-xl font-sans-anthropic font-semibold text-xs tracking-[-0.08px] uppercase transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer shadow-[0_8px_24px_rgba(20,40,70,0.18)]"
+              className="inline-flex w-fit items-center gap-4 bg-[var(--text-charcoal)] text-[var(--bg-warm)] hover:bg-[#141413]/90 px-6 py-4 rounded-xl font-sans-anthropic font-semibold text-xs tracking-[-0.08px] uppercase transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer shadow-sm"
               aria-label="Open to work - email me"
             >
               <span className="relative flex h-2.5 w-2.5">
@@ -110,15 +122,6 @@ export default function Home() {
 
       {/* Main Container */}
       <main className="relative flex flex-col w-full px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 py-0 md:gap-16 lg:gap-20 xl:gap-24 2xl:gap-25 -mt-[1px]">
-        {/* Seamless Ultra-Smooth Sky Fadeout spanning from the end of Hero into Bio */}
-        <div
-          aria-hidden="true"
-          className="absolute -top-[240px] left-0 right-0 h-[740px] pointer-events-none select-none z-0"
-          style={{
-            background:
-              "linear-gradient(in oklab, #749bd0 0%, #749bd0 6%, #769cd0 11%, #7a9ed1 16%, #81a2d2 22%, #8aa8d4 28%, #94afd7 34%, #a0b6d9 40%, #adbfdd 46%, #b9c8e0 52%, #c5d0e3 58%, #d0d9e7 64%, #dae0ea 70%, #e3e7ed 76%, #eaedef 82%, #f0f1f1 87%, #f5f5f3 92%, #f8f7f4 95%, #f9f8f5 98%, #faf9f5 100%)",
-          }}
-        />
 
         {/* ABOUT SECTION */}
         <section

@@ -3,16 +3,16 @@
 
 
 :root {
-  /* Strictly 3 Colors: Dusk Sky Blue (#749bd0), Cloud White (#faf9f5) & Ink Black (#141413) */
+  /* Warm Academia: Parchment Cream (#faf9f5), Ink Black (#141413) & Terracotta Rust (#d97757) */
   --bg-warm: #faf9f5;
   --text-charcoal: #141413;
   --text-secondary: rgba(20, 20, 19, 0.70);
   --border-light: rgba(20, 20, 19, 0.10);
-  --accent-rust: #749bd0;
-  --accent-rust-hover: #5d85be;
-  --highlight-selection: rgba(116, 155, 208, 0.22);
+  --accent-rust: #d97757;
+  --accent-rust-hover: #c6613f;
+  --highlight-selection: rgba(217, 119, 87, 0.22);
   --card-bg: #faf9f5;
-  --card-hover-bg: rgba(116, 155, 208, 0.05);
+  --card-hover-bg: rgba(217, 119, 87, 0.05);
 
   --color-cloud-medium: rgba(20, 20, 19, 0.45);
   --color-cloud-dark: rgba(20, 20, 19, 0.65);
