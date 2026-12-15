@@ -6,6 +6,7 @@ import TypingGreeting from "./components/TypingGreeting";
 import ProjectsShowcase from "./components/ProjectsShowcase";
 import ExperienceSection from "./components/ExperienceSection";
 import EducationSection from "./components/EducationSection";
+import UpdatesSection from "./components/UpdatesSection";
 import { HIRE_MAILTO_URL } from "./lib/email";
 
 export default function Home() {
@@ -184,79 +185,7 @@ export default function Home() {
 
         <EducationSection />
 
-        {/* UPDATES SECTION */}
-        <section id="updates" className="pt-16 pb-4 md:pt-24 md:pb-4 space-y-16 scroll-mt-[69px] content-visibility-auto">
-          {/* Header */}
-          <div className="flex flex-col items-center mb-12 text-center max-w-3xl mx-auto">
-            <h2 className="font-serif-anthropic text-3xl md:text-4xl font-normal text-[var(--text-charcoal)] leading-[1.1]">
-              UPDATES
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8 max-w-7xl xl:max-w-[1400px] mx-auto p-2 pt-6 pb-2 items-stretch justify-center">
-            {/* Card 1: Aristotle */}
-            <div className="flex flex-col justify-between border border-[var(--border-light)]/40 bg-[var(--card-bg)] p-6 md:p-8 lg:p-10 rounded-3xl shadow-[0_2px_16px_rgba(20,20,19,0.04)] hover:shadow-[0_8px_24px_rgba(20,20,19,0.07)] hover:border-[var(--text-secondary)]/30 hover:bg-[var(--card-hover-bg)]/20 transition-all duration-300 group">
-              <div className="space-y-4">
-                <h3 className="font-serif-anthropic text-2xl font-normal text-[var(--text-charcoal)] group-hover:text-[var(--accent-rust)] transition-colors duration-300">
-                  Aristotle
-                </h3>
-                <p className="text-base text-[var(--text-charcoal)]/90 leading-relaxed font-serif-anthropic">
-                  A native macOS app for typing math and Greek symbols anywhere. Hit Option + Space to open a floating palette, search by name, and drop the symbol straight into any app.
-                </p>
-              </div>
-              <div className="pt-6 font-mono-anthropic text-[11px] text-[var(--text-secondary)]/70">
-                macOS &middot; SwiftUI &middot; Coming Soon
-              </div>
-            </div>
-
-            {/* Card 2: TAMK / Finland (Highlighted) */}
-            <div className="flex flex-col justify-between border border-[#749bd0]/30 bg-[#749bd0]/10 p-6 md:p-8 lg:p-10 rounded-3xl shadow-[0_2px_16px_rgba(20,20,19,0.04)] hover:shadow-[0_8px_24px_rgba(20,20,19,0.07)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#749bd0]/60 group">
-              <div className="space-y-4">
-                <h3 className="font-serif-anthropic text-2xl font-normal text-[var(--text-charcoal)] group-hover:text-[var(--accent-rust)] transition-colors duration-300">
-                  TAMK B.Eng
-                </h3>
-                <p className="text-base text-[var(--text-charcoal)]/90 leading-relaxed font-serif-anthropic">
-                  Studying Software Engineering at TAMK in Tampere. Active member of <strong className="font-semibold text-[var(--text-charcoal)]">Source</strong> (TAMK SE Club) and <strong className="font-semibold text-[var(--text-charcoal)]">TIRO ry</strong> (Tampere Engineering Students Association).
-                </p>
-              </div>
-            </div>
-
-            {/* Card 3: Finnish Language Learning */}
-            <div className="flex flex-col justify-between border border-[var(--border-light)]/40 bg-[var(--card-bg)] p-6 md:p-8 lg:p-10 rounded-3xl shadow-[0_2px_16px_rgba(20,20,19,0.04)] hover:shadow-[0_8px_24px_rgba(20,20,19,0.07)] hover:border-[var(--text-secondary)]/30 hover:bg-[var(--card-hover-bg)]/20 transition-all duration-300 group">
-              <div className="space-y-4">
-                <h3 className="font-serif-anthropic text-2xl font-normal text-[var(--text-charcoal)] group-hover:text-[var(--accent-rust)] transition-colors duration-300">
-                  Finnish Fluency
-                </h3>
-                <p className="text-base text-[var(--text-charcoal)]/90 leading-relaxed font-serif-anthropic">
-                  Finished the Suomen kieli 1 course at TAMK and now preparing to take the YKI test in April, keeping up daily practice through Finnish YouTube and Duolingo.
-                </p>
-              </div>
-              <div className="pt-6 font-mono-anthropic text-[11px] text-[var(--text-secondary)]/70">
-                Suomen kieli &middot; YKI Test in April
-              </div>
-            </div>
-
-            {/* Card 4: Actively Available (Centered in row 2 on 3-col grid) */}
-            <a
-              href={HIRE_MAILTO_URL}
-              data-contact-trigger="true"
-              className="flex flex-col justify-between border border-[var(--border-light)]/40 bg-[var(--card-bg)] p-6 md:p-8 lg:p-10 rounded-3xl shadow-[0_2px_16px_rgba(20,20,19,0.04)] hover:shadow-[0_8px_24px_rgba(20,20,19,0.07)] hover:border-[var(--text-secondary)]/30 hover:bg-[var(--card-hover-bg)]/20 transition-all duration-300 group cursor-pointer md:col-span-2 lg:col-span-1 lg:col-start-2"
-            >
-              <div className="space-y-4">
-                <h3 className="font-serif-anthropic text-2xl font-normal text-[var(--text-charcoal)] group-hover:text-[var(--accent-rust)] transition-colors duration-300">
-                  Available for Roles
-                </h3>
-                <p className="text-base text-[var(--text-charcoal)]/90 leading-relaxed font-serif-anthropic">
-                  Actively seeking software engineering positions, internships, and contracts across full-stack web and mobile engineering (Flutter / Swift).
-                </p>
-              </div>
-              <div className="pt-6 font-mono-anthropic text-[11px] text-[var(--accent-rust)] font-medium flex items-center gap-1.5 group-hover:underline">
-                <span>Open for Hire</span>
-                <span aria-hidden="true">&rarr;</span>
-              </div>
-            </a>
-          </div>
-        </section>
+        <UpdatesSection />
 
       </main>
 

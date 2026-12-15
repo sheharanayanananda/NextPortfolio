@@ -4,8 +4,8 @@ import { useEffect, useState, useRef } from "react";
 import { Github } from "lucide-react";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
-import DuskEarth from "../components/DuskEarth";
 import ButterfliesS from "../components/ButterfliesS";
+import GenesisSapling from "../components/GenesisSapling";
 import FallingAsteroids from "../components/FallingAsteroids";
 
 export default function SlatePage() {
@@ -139,7 +139,7 @@ export default function SlatePage() {
     <div
       className={`min-h-screen overflow-x-clip flex flex-col font-sans-anthropic transition-colors duration-700 ease-out ${
         isGenesis
-          ? "bg-[#faf9f5] text-[#141413] selection:bg-[#749bd0]/25 selection:text-[#141413]"
+          ? "bg-[#faf9f5] text-[#141413] selection:bg-[#d97757]/25 selection:text-[#141413]"
           : "bg-[#f0eee6] text-[#141413] selection:bg-[#d97757]/20 selection:text-[#141413]"
       }`}
     >
@@ -171,7 +171,7 @@ export default function SlatePage() {
               rel="noopener noreferrer"
               className={`inline-flex items-center justify-center gap-2 min-w-[180px] px-8 py-3 font-sans-anthropic font-semibold text-xs tracking-[0.05em] uppercase transition-all duration-300 rounded-xl border ${
                 isGenesis
-                  ? "bg-[#749bd0] text-[#faf9f5] border-transparent hover:bg-[#5d85be] shadow-sm"
+                  ? "bg-[#d97757] text-[#faf9f5] border-transparent hover:bg-[#c6613f] shadow-sm"
                   : "bg-transparent text-[#141413] border-[#141413] hover:bg-[#141413] hover:text-[#f0eee6]"
               }`}
             >
@@ -206,14 +206,14 @@ export default function SlatePage() {
             ref={switcherContainerRef}
             className={`relative inline-flex items-center gap-1 border p-1 shadow-[0_4px_20px_rgba(0,0,0,0.04)] pointer-events-auto rounded-full transition-colors duration-500 backdrop-blur-md ${
               isGenesis
-                ? "border-[#749bd0]/30 bg-[#faf9f5]/85"
+                ? "border-[#d97757]/30 bg-[#faf9f5]/85"
                 : "border-[#d97757]/30 bg-[#f0eee6]/85"
             }`}
           >
             {/* Sliding background pill */}
             <div
               className={`absolute top-1 bottom-1 rounded-full transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${
-                isGenesis ? "bg-[#749bd0]" : "bg-[#d97757]"
+                isGenesis ? "bg-[#d97757]" : "bg-[#d97757]"
               }`}
               style={{
                 left: `${activeRect.left}px`,
@@ -247,9 +247,7 @@ export default function SlatePage() {
 
         {/* ─── PRODUCT IDENTITY ─── */}
         <section
-          className={`px-4 sm:px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 py-14 sm:py-20 lg:py-28 transition-colors duration-700 ease-out ${
-            isGenesis ? "bg-[#749bd0]/12" : "bg-[#f5e6ce]/40"
-          }`}
+          className="px-4 sm:px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 py-14 sm:py-20 lg:py-28 transition-colors duration-700 ease-out bg-[#f5e6ce]/40"
         >
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-16 lg:gap-24 items-center">
 
@@ -265,14 +263,9 @@ export default function SlatePage() {
               }`}
             >
               {isGenesis ? (
-                /* Genesis Visual: Earth with spherical phase */
+                /* Genesis Visual: Animated Botanical Sprout */
                 <div className="relative w-full h-full flex items-center justify-center select-none">
-                  <DuskEarth
-                    phase={0.76}
-                    angle={-45}
-                    opacity={0.92}
-                    className="w-[220px] h-[220px] sm:w-[260px] sm:h-[260px] lg:w-[295px] lg:h-[295px]"
-                  />
+                  <GenesisSapling className="w-[220px] sm:w-[260px] lg:w-[295px]" />
                 </div>
               ) : (
                 /* Origin Visual: 3D Flapping Butterflies "S" */
@@ -310,7 +303,7 @@ export default function SlatePage() {
               {/* Hairline divider */}
               <div
                 className={`border-t ${
-                  isGenesis ? "border-[#749bd0]/25" : "border-[#d97757]/25"
+                  isGenesis ? "border-[#d97757]/25" : "border-[#d97757]/25"
                 }`}
               />
 
@@ -373,11 +366,11 @@ export default function SlatePage() {
                 <div
                   key={feature.index}
                   className={`py-6 sm:py-8 pr-0 md:pr-12 border-t ${
-                    isGenesis ? "border-[#749bd0]/20" : "border-[var(--border-light)]"
+                    isGenesis ? "border-[#d97757]/20" : "border-[var(--border-light)]"
                   } ${
                     i % 2 === 1
                       ? isGenesis
-                        ? "md:border-l md:border-[#749bd0]/20 md:pl-12"
+                        ? "md:border-l md:border-[#d97757]/20 md:pl-12"
                         : "md:border-l md:border-[var(--border-light)] md:pl-12"
                       : ""
                   }`}
@@ -404,7 +397,7 @@ export default function SlatePage() {
               {/* Bottom border line under all features */}
               <div
                 className={`col-span-1 md:col-span-2 border-t ${
-                  isGenesis ? "border-[#749bd0]/20" : "border-[var(--border-light)]"
+                  isGenesis ? "border-[#d97757]/20" : "border-[var(--border-light)]"
                 }`}
               />
             </div>
@@ -416,7 +409,7 @@ export default function SlatePage() {
         <section
           className={`px-4 sm:px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 py-14 sm:py-20 lg:py-28 transition-colors duration-700 ease-out border-y ${
             isGenesis
-              ? "bg-[#749bd0]/10 border-[#749bd0]/25"
+              ? "bg-[#d97757]/10 border-[#d97757]/25"
               : "bg-[#f5e6ce] border-[#d97757]/20"
           }`}
         >
@@ -436,7 +429,7 @@ export default function SlatePage() {
             </blockquote>
             <div
               className={`border-t pt-6 ${
-                isGenesis ? "border-[#749bd0]/25" : "border-[#141413]/15"
+                isGenesis ? "border-[#d97757]/25" : "border-[#141413]/15"
               }`}
             >
               <div className="font-mono-anthropic text-[10px] tracking-[0.18em] uppercase text-[var(--text-charcoal)] leading-relaxed break-words">
@@ -471,7 +464,7 @@ export default function SlatePage() {
                 rel="noopener noreferrer"
                 className={`inline-flex items-center justify-center whitespace-nowrap gap-2 px-8 py-3 font-sans-anthropic font-semibold text-xs tracking-[0.05em] uppercase transition-colors rounded-xl ${
                   isGenesis
-                    ? "bg-[#749bd0] hover:bg-[#5d85be] text-[#faf9f5]"
+                    ? "bg-[#d97757] hover:bg-[#c6613f] text-[#faf9f5]"
                     : "border border-white/20 hover:border-white/40 text-[#faf9f5]"
                 }`}
               >
