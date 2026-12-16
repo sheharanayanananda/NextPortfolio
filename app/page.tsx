@@ -1,8 +1,11 @@
-import { MapPin, Download, AtSign, Linkedin, Github } from "lucide-react";
+import { Download, AtSign, Linkedin, Github } from "lucide-react";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import AristotleShowcaseLazy from "./components/AristotleShowcaseLazy";
 import TypingGreeting from "./components/TypingGreeting";
+import SlateHeroCanvas from "./components/SlateHeroCanvas";
+import NordicGlobe from "./components/NordicGlobe";
+import TampereTrigger from "./components/TampereTrigger";
 import ProjectsShowcase from "./components/ProjectsShowcase";
 import ExperienceSection from "./components/ExperienceSection";
 import EducationSection from "./components/EducationSection";
@@ -20,36 +23,16 @@ export default function Home() {
         id="hero"
         className="relative flex-1 min-h-screen -mt-[69px] pt-[69px] pb-16 md:pb-20 flex items-center w-full px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 scroll-mt-[69px] bg-[var(--bg-warm)] overflow-hidden"
       >
-        {/* Right-bottom aligned Nordic Globe with locked Tampere ping */}
-        <div
-          aria-hidden="true"
-          className="hidden sm:block absolute right-0 bottom-0 sm:w-[72vw] lg:w-auto lg:h-[80%] aspect-[3/2] opacity-80 pointer-events-none select-none z-0"
-          style={{
-            maskImage:
-              "linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0.55) 82%, rgba(0,0,0,0) 100%)",
-            WebkitMaskImage:
-              "linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0.55) 82%, rgba(0,0,0,0) 100%)",
-          }}
-        >
-          <img
-            src="/nordic_globe_hero.png"
-            alt=""
-            className="w-full h-full object-contain"
-            draggable={false}
-          />
-          <span
-            className="absolute -translate-x-1/2 -translate-y-1/2 flex h-3 w-3"
-            style={{ left: "49.5%", top: "62.5%" }}
-          >
-            <span className="animate-blinker-glow absolute inline-flex h-full w-full rounded-full bg-[var(--accent-rust)] opacity-75" />
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-[var(--accent-rust)] ring-2 ring-[#faf9f5]/80" />
-          </span>
-        </div>
+        {/* Interactive HiDPI dot-grid canvas */}
+        <SlateHeroCanvas showAmbientGlow={false} />
+
+        {/* Right-bottom aligned Nordic Globe with bloom & interactive Tampere ping */}
+        <NordicGlobe />
 
         {/* Letters and text typography */}
-        <div className="relative z-10 w-full max-w-4xl py-12 md:py-20 flex flex-col gap-3">
+        <div className="relative z-10 w-full max-w-4xl py-12 md:py-20 flex flex-col gap-3 pointer-events-none">
           <div className="flex flex-col gap-8">
-            <div className="relative font-mono-anthropic text-[1.25rem] md:text-[1.5rem] lg:text-[1.75rem] xl:text-[2rem] 2xl:text-[2.25rem] font-semibold tracking-tight text-[var(--text-charcoal)]/85 flex items-center flex-wrap w-fit">
+            <div className="pointer-events-auto relative font-mono-anthropic text-[1.25rem] md:text-[1.5rem] lg:text-[1.75rem] xl:text-[2rem] 2xl:text-[2.25rem] font-semibold tracking-tight text-[var(--text-charcoal)]/85 flex items-center flex-wrap w-fit">
               <div
                 aria-hidden="true"
                 className="absolute -inset-x-16 -inset-y-8 bg-[radial-gradient(closest-side,rgba(250,249,245,0.95)_0%,rgba(250,249,245,0.75)_45%,rgba(250,249,245,0.28)_75%,rgba(250,249,245,0)_100%)] pointer-events-none -z-10"
@@ -57,7 +40,7 @@ export default function Home() {
               <TypingGreeting />
               <span className="ml-3">I'm</span>
             </div>
-            <h1 className="relative font-serif-anthropic text-[4.5rem] md:text-[5.5rem] lg:text-[7rem] xl:text-[8.5rem] 2xl:text-[11.5rem] font-normal leading-[1.05] text-[var(--text-charcoal)] w-fit">
+            <h1 className="pointer-events-auto relative font-serif-anthropic text-[4.5rem] md:text-[5.5rem] lg:text-[7rem] xl:text-[8.5rem] 2xl:text-[11.5rem] font-normal leading-[1.05] text-[var(--text-charcoal)] w-fit">
               <div
                 aria-hidden="true"
                 className="absolute -inset-x-20 -inset-y-10 bg-[radial-gradient(closest-side,rgba(250,249,245,0.95)_0%,rgba(250,249,245,0.75)_45%,rgba(250,249,245,0.28)_75%,rgba(250,249,245,0)_100%)] pointer-events-none -z-10"
@@ -66,7 +49,7 @@ export default function Home() {
             </h1>
           </div>
 
-          <p className="relative font-sans-anthropic text-xl text-[var(--text-secondary)] leading-[1.7] font-normal max-w-md lg:max-w-lg xl:max-w-xl 2xl:max-w-2xl mt-7">
+          <p className="pointer-events-auto relative font-sans-anthropic text-xl text-[var(--text-secondary)] leading-[1.7] font-normal max-w-md lg:max-w-lg xl:max-w-xl 2xl:max-w-2xl mt-7">
             <span
               aria-hidden="true"
               className="absolute -inset-x-20 -inset-y-10 bg-[radial-gradient(closest-side,rgba(250,249,245,0.95)_0%,rgba(250,249,245,0.78)_48%,rgba(250,249,245,0.32)_76%,rgba(250,249,245,0)_100%)] pointer-events-none -z-10"
@@ -75,7 +58,7 @@ export default function Home() {
           </p>
 
           {/* Inline contact icons: universal across all breakpoints */}
-          <div className="relative flex items-center gap-6 mt-6 text-[var(--text-charcoal)] w-fit">
+          <div className="pointer-events-auto relative flex items-center gap-6 mt-6 text-[var(--text-charcoal)] w-fit">
             <div
               aria-hidden="true"
               className="absolute -inset-x-16 -inset-y-8 bg-[radial-gradient(closest-side,rgba(250,249,245,0.95)_0%,rgba(250,249,245,0.75)_45%,rgba(250,249,245,0.28)_75%,rgba(250,249,245,0)_100%)] pointer-events-none -z-10"
@@ -108,15 +91,8 @@ export default function Home() {
             </a>
           </div>
 
-          <div className="flex flex-col gap-10 mt-6">
-            <div className="relative flex items-center gap-2 text-[var(--text-charcoal)]/75 w-fit">
-              <div
-                aria-hidden="true"
-                className="absolute -inset-x-8 -inset-y-4 bg-[radial-gradient(ellipse_at_center,rgba(250,249,245,0.95)_0%,rgba(250,249,245,0.72)_50%,rgba(250,249,245,0)_80%)] pointer-events-none -z-10"
-              />
-              <MapPin className="w-5 h-5 flex-shrink-0" />
-              <span className="font-mono-anthropic tracking-tight">Tampere, Finland</span>
-            </div>
+          <div className="flex flex-col gap-10 mt-6 w-fit pointer-events-auto">
+            <TampereTrigger />
 
             <a
               href={HIRE_MAILTO_URL}
@@ -132,6 +108,12 @@ export default function Home() {
             </a>
           </div>
         </div>
+
+        {/* Smooth bottom fade-out into the About section */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 sm:h-36 bg-gradient-to-b from-transparent to-[var(--bg-warm)] z-[5]"
+        />
       </section>
 
       {/* Main Container */}

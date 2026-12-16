@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import { Github } from "lucide-react";
+import { Github, ArrowUpRight } from "lucide-react";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 import GenesisFlipVisual from "../components/GenesisFlipVisual";
 import OriginFlipVisual from "../components/OriginFlipVisual";
-import FallingAsteroids from "../components/FallingAsteroids";
+import SlateHeroCanvas from "../components/SlateHeroCanvas";
 
 export default function SlatePage() {
   const [mounted, setMounted] = useState(false);
@@ -53,6 +53,13 @@ export default function SlatePage() {
     setAnimDir(v === "origin" ? "right" : "left");
     setPrevVersion(activeVersion);
     setActiveVersion(v);
+  };
+
+  const scrollToIdentity = () => {
+    const el = document.getElementById("slate-identity");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   };
 
   const genesisFeatures = [
@@ -144,55 +151,81 @@ export default function SlatePage() {
       <main className="flex-1">
 
         {/* ─── HERO ─── */}
-        <section className="relative min-h-[calc(100vh-69px)] flex flex-col items-center justify-center text-center px-4 sm:px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 py-12 md:py-0 gap-8 sm:gap-10">
+        <section className="relative min-h-[calc(100svh-69px)] flex flex-col justify-between px-4 sm:px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 pt-5 pb-7 sm:pt-7 sm:pb-9 overflow-hidden">
+          <SlateHeroCanvas />
 
-          {/* Wordmark + subhead */}
-          <div className="space-y-6">
-            <h1
-              className="font-serif-anthropic font-normal leading-[0.92] text-[var(--text-charcoal)]"
-              style={{ fontSize: "clamp(3.75rem, 16vw, 14rem)" }}
-            >
-              Slate
-            </h1>
-            <p className="font-serif-anthropic text-xl md:text-2xl font-normal text-[var(--text-charcoal)] opacity-60 leading-[1.5] max-w-sm mx-auto">
-              Notes, but intelligent.
-            </p>
+          {/* Top spacer for balanced vertical centering */}
+          <div aria-hidden="true" className="h-2 sm:h-4" />
+
+          {/* Center Monumental Wordmark & CTAs */}
+          <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center py-10 sm:py-14 gap-7 sm:gap-9">
+            <div className="space-y-4 sm:space-y-6">
+              <h1
+                className="animate-hero-rise font-serif-anthropic font-normal leading-[0.88] tracking-[-0.035em] text-[var(--text-charcoal)] select-none"
+                style={{ fontSize: "clamp(4.25rem, 15vw, 12.5rem)" }}
+              >
+                Slate
+              </h1>
+
+              <div className="animate-hero-rise-delay-1 flex flex-col items-center gap-3.5">
+                <div className="w-8 h-px bg-[#d97757]/50" />
+                <p
+                  className="font-serif-anthropic font-normal text-[var(--text-charcoal)]/65 leading-[1.45] max-w-md mx-auto"
+                  style={{ fontSize: "clamp(1.125rem, 2vw, 1.5rem)" }}
+                >
+                  Notes, but intelligent.
+                </p>
+              </div>
+            </div>
+
+            {/* CTAs */}
+            <div className="animate-hero-rise-delay-2 w-full max-w-xs sm:max-w-none sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-1">
+              <a
+                href="https://github.com/sheharanayanananda/Slate/tree/v2"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`group inline-flex items-center justify-center gap-2 min-w-[184px] px-7 py-3 font-sans-anthropic font-semibold text-xs tracking-[0.05em] uppercase transition-all duration-300 rounded-xl border hover:-translate-y-0.5 ${
+                  isGenesis
+                    ? "bg-[#d97757] text-[#faf9f5] border-transparent hover:bg-[#c6613f] shadow-[0_6px_20px_rgba(217,119,87,0.22)]"
+                    : "bg-[#faf9f5]/80 text-[#141413] border-[#141413]/25 hover:border-[#141413] hover:bg-[#141413] hover:text-[#faf9f5]"
+                }`}
+              >
+                <Github className="w-3.5 h-3.5" />
+                <span>View Genesis</span>
+                <ArrowUpRight className="w-3.5 h-3.5 opacity-70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+              <a
+                href="https://github.com/sheharanayanananda/Slate"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`group inline-flex items-center justify-center gap-2 min-w-[184px] px-7 py-3 font-sans-anthropic font-semibold text-xs tracking-[0.05em] uppercase transition-all duration-300 rounded-xl border hover:-translate-y-0.5 ${
+                  !isGenesis
+                    ? "bg-[#d97757] text-[#faf9f5] border-transparent hover:bg-[#c6613f] shadow-[0_6px_20px_rgba(217,119,87,0.22)]"
+                    : "bg-[#faf9f5]/80 text-[#141413] border-[#141413]/25 hover:border-[#141413] hover:bg-[#141413] hover:text-[#faf9f5]"
+                }`}
+              >
+                <Github className="w-3.5 h-3.5" />
+                <span>View Origin</span>
+                <ArrowUpRight className="w-3.5 h-3.5 opacity-70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </div>
           </div>
 
-          {/* CTAs */}
-          <div className="w-full sm:w-auto flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-x-8 pt-2">
-            <a
-              href="https://github.com/sheharanayanananda/Slate/tree/v2"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`inline-flex items-center justify-center gap-2 min-w-[180px] px-8 py-3 font-sans-anthropic font-semibold text-xs tracking-[0.05em] uppercase transition-all duration-300 rounded-xl border ${
-                isGenesis
-                  ? "bg-[#d97757] text-[#faf9f5] border-transparent hover:bg-[#c6613f] shadow-sm"
-                  : "bg-transparent text-[#141413] border-[#141413] hover:bg-[#141413] hover:text-[#f0eee6]"
-              }`}
+          {/* Functional Scroll Cue */}
+          <div className="relative z-10 flex justify-center pt-2">
+            <button
+              type="button"
+              onClick={scrollToIdentity}
+              aria-label="Scroll to Slate details"
+              className="group inline-flex flex-col items-center gap-2 text-[var(--text-charcoal)]/50 hover:text-[var(--text-charcoal)] transition-colors duration-300 cursor-pointer focus:outline-none"
             >
-              <Github className="w-3.5 h-3.5" />
-              View Genesis
-            </a>
-            <a
-              href="https://github.com/sheharanayanananda/Slate"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`inline-flex items-center justify-center gap-2 min-w-[180px] px-8 py-3 font-sans-anthropic font-semibold text-xs tracking-[0.05em] uppercase transition-all duration-300 rounded-xl border ${
-                !isGenesis
-                  ? "bg-[#d97757] text-[#faf9f5] border-transparent hover:bg-[#c6613f] shadow-sm"
-                  : "bg-transparent text-[#141413] border-[#141413] hover:bg-[#141413] hover:text-[#faf9f5]"
-              }`}
-            >
-              <Github className="w-3.5 h-3.5" />
-              View Origin
-            </a>
-          </div>
-
-          {/* Scroll cue */}
-          <div className="hidden md:flex absolute bottom-8 flex-col items-center gap-2 opacity-40">
-            <div className="w-px h-10 bg-[var(--text-charcoal)]" />
-            <span className="font-mono-anthropic text-[9px] tracking-[0.2em] uppercase">Explore</span>
+              <div className="relative w-px h-7 sm:h-9 bg-[var(--text-charcoal)]/20 overflow-hidden">
+                <div className="animate-scroll-line w-full h-1/2 bg-[#d97757]" />
+              </div>
+              <span className="font-mono-anthropic text-[9px] tracking-[0.22em] uppercase">
+                Explore
+              </span>
+            </button>
           </div>
         </section>
 
@@ -237,7 +270,8 @@ export default function SlatePage() {
 
         {/* ─── PRODUCT IDENTITY ─── */}
         <section
-          className="px-4 sm:px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 py-14 sm:py-20 lg:py-28 transition-colors duration-700 ease-out bg-[#f5e6ce]/40"
+          id="slate-identity"
+          className="scroll-mt-[132px] px-4 sm:px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 py-14 sm:py-20 lg:py-28 transition-colors duration-700 ease-out bg-[#f5e6ce]/40"
         >
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-16 lg:gap-24 items-center">
 
