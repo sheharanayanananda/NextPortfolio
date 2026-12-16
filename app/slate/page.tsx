@@ -4,8 +4,8 @@ import { useEffect, useState, useRef } from "react";
 import { Github } from "lucide-react";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
-import ButterfliesS from "../components/ButterfliesS";
-import GenesisSapling from "../components/GenesisSapling";
+import GenesisFlipVisual from "../components/GenesisFlipVisual";
+import OriginFlipVisual from "../components/OriginFlipVisual";
 import FallingAsteroids from "../components/FallingAsteroids";
 
 export default function SlatePage() {
@@ -253,17 +253,11 @@ export default function SlatePage() {
               }`}
             >
               {isGenesis ? (
-                /* Genesis Visual: Animated Botanical Sprout */
-                <div className="relative w-full h-full flex items-center justify-center select-none">
-                  <GenesisSapling className="w-[220px] sm:w-[260px] lg:w-[295px]" />
-                </div>
+                /* Genesis Visual: 3D Flip between Animated Botanical Sprout & App Logo */
+                <GenesisFlipVisual />
               ) : (
-                /* Origin Visual: 3D Flapping Butterflies "S" */
-                <div className="relative w-full h-full flex items-center justify-center select-none">
-                  <div className="w-[220px] sm:w-[260px] lg:w-[295px]">
-                    <ButterfliesS />
-                  </div>
-                </div>
+                /* Origin Visual: 3D Flip between Animated Butterflies "S" & App Logo */
+                <OriginFlipVisual />
               )}
             </div>
 
