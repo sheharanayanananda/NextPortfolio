@@ -137,11 +137,7 @@ export default function SlatePage() {
 
   return (
     <div
-      className={`min-h-screen overflow-x-clip flex flex-col font-sans-anthropic transition-colors duration-700 ease-out ${
-        isGenesis
-          ? "bg-[#faf9f5] text-[#141413] selection:bg-[#d97757]/25 selection:text-[#141413]"
-          : "bg-[#f0eee6] text-[#141413] selection:bg-[#d97757]/20 selection:text-[#141413]"
-      }`}
+      className="min-h-screen overflow-x-clip flex flex-col font-sans-anthropic bg-[#faf9f5] text-[#141413] selection:bg-[#d97757]/25 selection:text-[#141413]"
     >
       <Header />
 
@@ -204,17 +200,11 @@ export default function SlatePage() {
         <div className="sticky top-[69px] z-40 flex justify-center py-4 pointer-events-none">
           <div
             ref={switcherContainerRef}
-            className={`relative inline-flex items-center gap-1 border p-1 shadow-[0_4px_20px_rgba(0,0,0,0.04)] pointer-events-auto rounded-full transition-colors duration-500 backdrop-blur-md ${
-              isGenesis
-                ? "border-[#d97757]/30 bg-[#faf9f5]/85"
-                : "border-[#d97757]/30 bg-[#f0eee6]/85"
-            }`}
+            className="relative inline-flex items-center gap-1 border border-[#d97757]/30 bg-[#faf9f5]/85 p-1 shadow-[0_4px_20px_rgba(0,0,0,0.04)] pointer-events-auto rounded-full backdrop-blur-md"
           >
             {/* Sliding background pill */}
             <div
-              className={`absolute top-1 bottom-1 rounded-full transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${
-                isGenesis ? "bg-[#d97757]" : "bg-[#d97757]"
-              }`}
+              className="absolute top-1 bottom-1 rounded-full bg-[#d97757] transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)]"
               style={{
                 left: `${activeRect.left}px`,
                 width: `${activeRect.width}px`,
@@ -301,11 +291,7 @@ export default function SlatePage() {
               </div>
 
               {/* Hairline divider */}
-              <div
-                className={`border-t ${
-                  isGenesis ? "border-[#d97757]/25" : "border-[#d97757]/25"
-                }`}
-              />
+              <div className="border-t border-[#d97757]/25" />
 
               {/* Stats row */}
               <div
@@ -335,11 +321,7 @@ export default function SlatePage() {
         </section>
 
         {/* ─── FEATURES ─── */}
-        <section
-          className={`px-4 sm:px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 py-14 sm:py-20 lg:py-28 transition-colors duration-700 ease-out ${
-            isGenesis ? "bg-[#faf9f5]" : "bg-[#f0eee6]"
-          }`}
-        >
+        <section className="px-4 sm:px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 py-14 sm:py-20 lg:py-28 bg-[#faf9f5]">
           <div className="max-w-5xl mx-auto space-y-10 sm:space-y-16">
 
             {/* Section header */}
@@ -365,14 +347,8 @@ export default function SlatePage() {
               {currentFeatures.map((feature, i) => (
                 <div
                   key={feature.index}
-                  className={`py-6 sm:py-8 pr-0 md:pr-12 border-t ${
-                    isGenesis ? "border-[#d97757]/20" : "border-[var(--border-light)]"
-                  } ${
-                    i % 2 === 1
-                      ? isGenesis
-                        ? "md:border-l md:border-[#d97757]/20 md:pl-12"
-                        : "md:border-l md:border-[var(--border-light)] md:pl-12"
-                      : ""
+                  className={`py-6 sm:py-8 pr-0 md:pr-12 border-t border-[#d97757]/20 ${
+                    i % 2 === 1 ? "md:border-l md:border-[#d97757]/20 md:pl-12" : ""
                   }`}
                 >
                   <div
@@ -395,24 +371,14 @@ export default function SlatePage() {
                 </div>
               ))}
               {/* Bottom border line under all features */}
-              <div
-                className={`col-span-1 md:col-span-2 border-t ${
-                  isGenesis ? "border-[#d97757]/20" : "border-[var(--border-light)]"
-                }`}
-              />
+              <div className="col-span-1 md:col-span-2 border-t border-[#d97757]/20" />
             </div>
 
           </div>
         </section>
 
         {/* ─── PULL QUOTE / ARCHITECTURE STRIP ─── */}
-        <section
-          className={`px-4 sm:px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 py-14 sm:py-20 lg:py-28 transition-colors duration-700 ease-out border-y ${
-            isGenesis
-              ? "bg-[#d97757]/10 border-[#d97757]/25"
-              : "bg-[#f5e6ce] border-[#d97757]/20"
-          }`}
-        >
+        <section className="px-4 sm:px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 py-14 sm:py-20 lg:py-28 border-y bg-[#f5e6ce]/60 border-[#d97757]/25">
           <div className="max-w-3xl mx-auto space-y-8">
             <blockquote
               key={activeVersion + "-quote"}
@@ -427,11 +393,7 @@ export default function SlatePage() {
             >
               "{activeVersion === "origin" ? originPullQuote : genesisPullQuote}"
             </blockquote>
-            <div
-              className={`border-t pt-6 ${
-                isGenesis ? "border-[#d97757]/25" : "border-[#141413]/15"
-              }`}
-            >
+            <div className="border-t pt-6 border-[#d97757]/25">
               <div className="font-mono-anthropic text-[10px] tracking-[0.18em] uppercase text-[var(--text-charcoal)] leading-relaxed break-words">
                 {activeVersion === "origin" ? originTechStack : genesisTechStack}
               </div>
