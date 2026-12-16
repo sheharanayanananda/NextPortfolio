@@ -4,8 +4,8 @@ import { useEffect, useState, useRef } from "react";
 import { Github } from "lucide-react";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
-import DuskMoon from "../components/DuskMoon";
 import ButterfliesS from "../components/ButterfliesS";
+import GenesisSapling from "../components/GenesisSapling";
 import FallingAsteroids from "../components/FallingAsteroids";
 
 export default function SlatePage() {
@@ -31,15 +31,21 @@ export default function SlatePage() {
   }, []);
 
   useEffect(() => {
-    if (mounted && switcherContainerRef.current) {
-      const activeEl = switcherContainerRef.current.querySelector('[data-active="true"]') as HTMLElement;
-      if (activeEl) {
-        setActiveRect({
-          left: activeEl.offsetLeft,
-          width: activeEl.offsetWidth,
-        });
+    const updatePill = () => {
+      if (mounted && switcherContainerRef.current) {
+        const activeEl = switcherContainerRef.current.querySelector('[data-active="true"]') as HTMLElement;
+        if (activeEl) {
+          setActiveRect({
+            left: activeEl.offsetLeft,
+            width: activeEl.offsetWidth,
+          });
+        }
       }
-    }
+    };
+
+    updatePill();
+    window.addEventListener("resize", updatePill);
+    return () => window.removeEventListener("resize", updatePill);
   }, [activeVersion, mounted]);
 
   const switchVersion = (v: "origin" | "genesis") => {
@@ -58,7 +64,7 @@ export default function SlatePage() {
     },
     {
       index: "02",
-      title: "Three Tuned Model Tiers (Flash, Creative, Pro)",
+      title: "Three Tuned Model Tiers",
       description:
         "Token-by-token async streaming powered by cloud models from Ollama. Three specialized tiers: Slate Flash (8K context, 0.25 temp) for quick tasks, Slate Creative (16K context, 0.85 temp) for brainstorming, and Slate Pro (32K context, 0.15 temp) for deep reasoning.",
     },
@@ -131,29 +137,20 @@ export default function SlatePage() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col font-sans-anthropic transition-colors duration-700 ease-out ${
-        isGenesis
-          ? "bg-[#faf9f5] text-[#141413] selection:bg-[#749bd0]/25 selection:text-[#141413]"
-          : "bg-[#f0eee6] text-[#141413] selection:bg-[#d97757]/20 selection:text-[#141413]"
-      }`}
+      className="min-h-screen overflow-x-clip flex flex-col font-sans-anthropic bg-[#faf9f5] text-[#141413] selection:bg-[#d97757]/25 selection:text-[#141413]"
     >
       <Header />
 
       <main className="flex-1">
 
         {/* ─── HERO ─── */}
-        <section className="min-h-[calc(100vh-69px)] flex flex-col items-center justify-center text-center px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 gap-10">
-
-          {/* Eyebrow */}
-          <div className="font-mono-anthropic text-[10px] tracking-[0.18em] uppercase text-[var(--text-charcoal)]">
-            Built For iPhone With Swift
-          </div>
+        <section className="relative min-h-[calc(100vh-69px)] flex flex-col items-center justify-center text-center px-4 sm:px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 py-12 md:py-0 gap-8 sm:gap-10">
 
           {/* Wordmark + subhead */}
           <div className="space-y-6">
             <h1
               className="font-serif-anthropic font-normal leading-[0.92] text-[var(--text-charcoal)]"
-              style={{ fontSize: "clamp(5rem, 18vw, 14rem)" }}
+              style={{ fontSize: "clamp(3.75rem, 16vw, 14rem)" }}
             >
               Slate
             </h1>
@@ -163,15 +160,15 @@ export default function SlatePage() {
           </div>
 
           {/* CTAs */}
-          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 pt-2">
+          <div className="w-full sm:w-auto flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-x-8 pt-2">
             <a
               href="https://github.com/sheharanayanananda/Slate/tree/v2"
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-2 px-8 py-3 font-sans-anthropic font-semibold text-xs tracking-[0.05em] uppercase transition-all duration-300 rounded-xl ${
+              className={`inline-flex items-center justify-center gap-2 min-w-[180px] px-8 py-3 font-sans-anthropic font-semibold text-xs tracking-[0.05em] uppercase transition-all duration-300 rounded-xl border ${
                 isGenesis
-                  ? "bg-[#749bd0] text-[#faf9f5] hover:bg-[#5d85be] shadow-sm"
-                  : "bg-transparent text-[#141413] border border-[#141413] hover:bg-[#141413] hover:text-[#f0eee6]"
+                  ? "bg-[#d97757] text-[#faf9f5] border-transparent hover:bg-[#c6613f] shadow-sm"
+                  : "bg-transparent text-[#141413] border-[#141413] hover:bg-[#141413] hover:text-[#f0eee6]"
               }`}
             >
               <Github className="w-3.5 h-3.5" />
@@ -181,10 +178,10 @@ export default function SlatePage() {
               href="https://github.com/sheharanayanananda/Slate"
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-2 px-8 py-3 font-sans-anthropic font-semibold text-xs tracking-[0.05em] uppercase transition-all duration-300 rounded-xl ${
+              className={`inline-flex items-center justify-center gap-2 min-w-[180px] px-8 py-3 font-sans-anthropic font-semibold text-xs tracking-[0.05em] uppercase transition-all duration-300 rounded-xl border ${
                 !isGenesis
-                  ? "bg-[#d97757] text-[#faf9f5] hover:bg-[#c6613f] shadow-sm"
-                  : "bg-transparent text-[#141413] border border-[#141413] hover:bg-[#141413] hover:text-[#faf9f5]"
+                  ? "bg-[#d97757] text-[#faf9f5] border-transparent hover:bg-[#c6613f] shadow-sm"
+                  : "bg-transparent text-[#141413] border-[#141413] hover:bg-[#141413] hover:text-[#faf9f5]"
               }`}
             >
               <Github className="w-3.5 h-3.5" />
@@ -193,7 +190,7 @@ export default function SlatePage() {
           </div>
 
           {/* Scroll cue */}
-          <div className="absolute bottom-8 flex flex-col items-center gap-2 opacity-40">
+          <div className="hidden md:flex absolute bottom-8 flex-col items-center gap-2 opacity-40">
             <div className="w-px h-10 bg-[var(--text-charcoal)]" />
             <span className="font-mono-anthropic text-[9px] tracking-[0.2em] uppercase">Explore</span>
           </div>
@@ -203,17 +200,11 @@ export default function SlatePage() {
         <div className="sticky top-[69px] z-40 flex justify-center py-4 pointer-events-none">
           <div
             ref={switcherContainerRef}
-            className={`relative inline-flex items-center gap-1 border p-1 shadow-[0_4px_20px_rgba(0,0,0,0.04)] pointer-events-auto rounded-full transition-colors duration-500 backdrop-blur-md ${
-              isGenesis
-                ? "border-[#749bd0]/30 bg-[#faf9f5]/85"
-                : "border-[#d97757]/30 bg-[#f0eee6]/85"
-            }`}
+            className="relative inline-flex items-center gap-1 border border-[#d97757]/30 bg-[#faf9f5]/85 p-1 shadow-[0_4px_20px_rgba(0,0,0,0.04)] pointer-events-auto rounded-full backdrop-blur-md"
           >
             {/* Sliding background pill */}
             <div
-              className={`absolute top-1 bottom-1 rounded-full transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${
-                isGenesis ? "bg-[#749bd0]" : "bg-[#d97757]"
-              }`}
+              className="absolute top-1 bottom-1 rounded-full bg-[#d97757] transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)]"
               style={{
                 left: `${activeRect.left}px`,
                 width: `${activeRect.width}px`,
@@ -246,11 +237,9 @@ export default function SlatePage() {
 
         {/* ─── PRODUCT IDENTITY ─── */}
         <section
-          className={`px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 py-20 lg:py-28 transition-colors duration-700 ease-out ${
-            isGenesis ? "bg-[#faf9f5]" : "bg-[#f5e6ce]/40"
-          }`}
+          className="px-4 sm:px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 py-14 sm:py-20 lg:py-28 transition-colors duration-700 ease-out bg-[#f5e6ce]/40"
         >
-          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-16 lg:gap-24 items-center">
 
             {/* Left Visual: 3D Photometric Dusk Moon in Genesis vs. 3D Butterflies "S" in Origin */}
             <div
@@ -264,78 +253,15 @@ export default function SlatePage() {
               }`}
             >
               {isGenesis ? (
-                /* Genesis Visual: Dawn Sky Moon Frame */
-                <div className="relative w-full h-full rounded-[28px] overflow-hidden bg-[#749bd0] shadow-[0_8px_32px_rgba(116,155,208,0.22)] border border-[#749bd0]/30 flex flex-col items-center justify-between p-6 sm:p-7 select-none">
-                  {/* Layer 0: Sky background */}
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-b from-[#749bd0] via-[#749bd0] to-[#5d85be] pointer-events-none z-0"
-                  />
-
-                  {/* Layer 1: Moon (Celestial body) */}
-                  <div className="absolute inset-0 z-[1] flex items-center justify-center pointer-events-none">
-                    <DuskMoon
-                      phase={0.76}
-                      angle={-45}
-                      opacity={0.88}
-                      className="w-[160px] h-[160px] sm:w-[190px] sm:h-[190px]"
-                    />
-                  </div>
-
-                  {/* Layer 2: Shooting stars / Asteroids (Atmospheric entry) */}
-                  <FallingAsteroids className="z-[2]" />
-
-                  {/* Layer 3: Letters and UI Text */}
-                  <div className="relative z-10 w-full flex items-center justify-between shrink-0">
-                    <span className="font-mono-anthropic text-[10px] tracking-[0.2em] uppercase text-[#faf9f5]/80 font-bold">
-                      SLATE V2
-                    </span>
-                    <span className="font-mono-anthropic text-[10px] tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-[#faf9f5]/15 text-[#faf9f5] font-semibold backdrop-blur-sm">
-                      Genesis
-                    </span>
-                  </div>
-
-                  {/* Center vertical spacer */}
-                  <div className="flex-1 w-full min-h-0" />
-
-                  {/* Footer Highlights */}
-                  <div className="relative z-10 w-full text-center space-y-1 shrink-0 pt-2">
-                    <div className="font-serif-anthropic text-lg sm:text-xl text-[#faf9f5] font-normal leading-tight">
-                      Genesis Workspace
-                    </div>
-                    <div className="font-mono-anthropic text-[10px] tracking-wider text-[#faf9f5]/75">
-                      Hybrid Block Canvas &middot; 3 AI Tiers
-                    </div>
-                  </div>
+                /* Genesis Visual: Animated Botanical Sprout */
+                <div className="relative w-full h-full flex items-center justify-center select-none">
+                  <GenesisSapling className="w-[220px] sm:w-[260px] lg:w-[295px]" />
                 </div>
               ) : (
-                /* Origin Visual: Warm Academia Parchment with 3D Flapping Butterflies "S" */
-                <div className="relative w-full h-full rounded-[28px] overflow-hidden bg-[#f5e6ce] shadow-[0_8px_32px_rgba(20,20,19,0.06)] border border-[#d97757]/25 flex flex-col items-center justify-between p-6 sm:p-7 select-none">
-                  {/* Header Badge */}
-                  <div className="relative z-10 w-full flex items-center justify-between shrink-0">
-                    <span className="font-mono-anthropic text-[10px] tracking-[0.2em] uppercase text-[#d97757] font-bold">
-                      SLATE V1
-                    </span>
-                    <span className="font-mono-anthropic text-[10px] tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-[#141413]/5 text-[#141413]/80 font-semibold">
-                      Origin
-                    </span>
-                  </div>
-
-                  {/* 3D Animated Butterflies "S" Centerpiece */}
-                  <div className="relative z-10 flex-1 w-full flex items-center justify-center min-h-0 py-1">
-                    <div className="w-[145px] sm:w-[165px]">
-                      <ButterfliesS />
-                    </div>
-                  </div>
-
-                  {/* Footer Highlights */}
-                  <div className="relative z-10 w-full text-center space-y-1 shrink-0 pt-2">
-                    <div className="font-serif-anthropic text-lg sm:text-xl text-[#141413] font-normal leading-tight">
-                      Foundational Notebook
-                    </div>
-                    <div className="font-mono-anthropic text-[10px] tracking-wider text-[#141413]/65">
-                      SwiftData &middot; VisionKit &middot; Offline First
-                    </div>
+                /* Origin Visual: 3D Flapping Butterflies "S" */
+                <div className="relative w-full h-full flex items-center justify-center select-none">
+                  <div className="w-[220px] sm:w-[260px] lg:w-[295px]">
+                    <ButterfliesS />
                   </div>
                 </div>
               )}
@@ -346,7 +272,7 @@ export default function SlatePage() {
               {/* Version name + meta */}
               <div
                 key={activeVersion + "-identity"}
-                className={`space-y-3 ${
+                className={`space-y-4 ${
                   mounted
                     ? animDir === "right"
                       ? "animate-slide-blur-right"
@@ -354,17 +280,10 @@ export default function SlatePage() {
                     : ""
                 }`}
               >
-                <div
-                  className={`font-mono-anthropic text-[10px] tracking-[0.18em] uppercase font-bold ${
-                    isGenesis ? "text-[#749bd0]" : "text-[#d97757]"
-                  }`}
-                >
-                  Proprietary &middot; Source-Available
-                </div>
                 <h2 className="font-serif-anthropic text-4xl lg:text-5xl font-normal text-[var(--text-charcoal)] leading-[1.1]">
                   Slate {activeVersion === "origin" ? "Origin" : "Genesis"}
                 </h2>
-                <p className="font-serif-anthropic text-lg font-normal text-[var(--text-charcoal)] opacity-75 leading-[1.7] max-w-sm">
+                <p className="font-serif-anthropic text-lg font-normal text-[var(--text-charcoal)] opacity-75 leading-[1.7]">
                   {activeVersion === "origin"
                     ? "The foundational Slate experience. A local-first, distraction-free native iOS notebook built on SwiftData with Apple VisionKit camera scanning, a custom bidirectional Markdown editor with interactive checklist hit-testing, and an AI note organizer with typewriter streaming."
                     : "Rebuilt from the ground up for modern AI knowledge workflows. Slate Genesis pairs a distraction-free hybrid block editor with cloud models from Ollama, one-tap note generation from conversation, offline KaTeX equations, and pure-Swift document ingestion."}
@@ -372,16 +291,12 @@ export default function SlatePage() {
               </div>
 
               {/* Hairline divider */}
-              <div
-                className={`border-t ${
-                  isGenesis ? "border-[#749bd0]/25" : "border-[#d97757]/25"
-                }`}
-              />
+              <div className="border-t border-[#d97757]/25" />
 
               {/* Stats row */}
               <div
                 key={activeVersion + "-identity-stats"}
-                className={`grid grid-cols-3 gap-6 ${
+                className={`grid grid-cols-3 gap-3 sm:gap-6 ${
                   mounted
                     ? animDir === "right"
                       ? "animate-slide-blur-right"
@@ -390,11 +305,11 @@ export default function SlatePage() {
                 }`}
               >
                 {currentStats.map((stat) => (
-                  <div key={stat.label} className="space-y-1.5">
-                    <div className="font-serif-anthropic text-2xl font-normal text-[var(--text-charcoal)]">
+                  <div key={stat.label} className="space-y-1.5 min-w-0">
+                    <div className="font-serif-anthropic text-base sm:text-xl lg:text-2xl font-normal text-[var(--text-charcoal)] whitespace-nowrap leading-tight">
                       {stat.value}
                     </div>
-                    <div className="font-mono-anthropic text-[10px] tracking-[0.16em] uppercase text-[var(--text-charcoal)] opacity-70">
+                    <div className="font-mono-anthropic text-[9px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.16em] uppercase text-[var(--text-charcoal)] opacity-70">
                       {stat.label}
                     </div>
                   </div>
@@ -406,17 +321,13 @@ export default function SlatePage() {
         </section>
 
         {/* ─── FEATURES ─── */}
-        <section
-          className={`px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 py-20 lg:py-28 transition-colors duration-700 ease-out ${
-            isGenesis ? "bg-[#faf9f5]" : "bg-[#f0eee6]"
-          }`}
-        >
-          <div className="max-w-5xl mx-auto space-y-16">
+        <section className="px-4 sm:px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 py-14 sm:py-20 lg:py-28 bg-[#faf9f5]">
+          <div className="max-w-5xl mx-auto space-y-10 sm:space-y-16">
 
             {/* Section header */}
             <div
               key={activeVersion + "-features-header"}
-              className={`space-y-2 ${
+              className={`${
                 mounted
                   ? animDir === "right"
                     ? "animate-slide-blur-right"
@@ -424,17 +335,10 @@ export default function SlatePage() {
                   : ""
               }`}
             >
-              <div
-                className={`font-mono-anthropic text-[10px] tracking-[0.18em] uppercase font-bold ${
-                  isGenesis ? "text-[#749bd0]" : "text-[#d97757]"
-                }`}
-              >
-                {activeVersion === "origin" ? "Core capabilities" : "Genesis capabilities"}
-              </div>
               <h2 className="font-serif-anthropic text-3xl lg:text-4xl font-normal text-[var(--text-charcoal)] leading-[1.15]">
                 {activeVersion === "origin"
-                  ? "Intelligent notes, built for clarity."
-                  : "Your notes. Rebuilt for the AI era."}
+                  ? "Built for clarity."
+                  : "Rebuilt for AI."}
               </h2>
             </div>
 
@@ -443,14 +347,8 @@ export default function SlatePage() {
               {currentFeatures.map((feature, i) => (
                 <div
                   key={feature.index}
-                  className={`py-8 pr-0 md:pr-12 border-t ${
-                    isGenesis ? "border-[#749bd0]/20" : "border-[var(--border-light)]"
-                  } ${
-                    i % 2 === 1
-                      ? isGenesis
-                        ? "md:border-l md:border-[#749bd0]/20 md:pl-12"
-                        : "md:border-l md:border-[var(--border-light)] md:pl-12"
-                      : ""
+                  className={`py-6 sm:py-8 pr-0 md:pr-12 border-t border-[#d97757]/20 ${
+                    i % 2 === 1 ? "md:border-l md:border-[#d97757]/20 md:pl-12" : ""
                   }`}
                 >
                   <div
@@ -463,13 +361,6 @@ export default function SlatePage() {
                         : ""
                     }`}
                   >
-                    <div
-                      className={`font-mono-anthropic text-[10px] tracking-[0.16em] uppercase font-bold ${
-                        isGenesis ? "text-[#749bd0]" : "text-[#d97757]"
-                      }`}
-                    >
-                      {feature.index}
-                    </div>
                     <h3 className="font-serif-anthropic text-xl font-normal text-[var(--text-charcoal)]">
                       {feature.title}
                     </h3>
@@ -480,24 +371,14 @@ export default function SlatePage() {
                 </div>
               ))}
               {/* Bottom border line under all features */}
-              <div
-                className={`col-span-1 md:col-span-2 border-t ${
-                  isGenesis ? "border-[#749bd0]/20" : "border-[var(--border-light)]"
-                }`}
-              />
+              <div className="col-span-1 md:col-span-2 border-t border-[#d97757]/20" />
             </div>
 
           </div>
         </section>
 
         {/* ─── PULL QUOTE / ARCHITECTURE STRIP ─── */}
-        <section
-          className={`px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 py-20 lg:py-28 transition-colors duration-700 ease-out border-y ${
-            isGenesis
-              ? "bg-[#749bd0]/10 border-[#749bd0]/25"
-              : "bg-[#f5e6ce] border-[#d97757]/20"
-          }`}
-        >
+        <section className="px-4 sm:px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 py-14 sm:py-20 lg:py-28 border-y bg-[#f5e6ce]/60 border-[#d97757]/25">
           <div className="max-w-3xl mx-auto space-y-8">
             <blockquote
               key={activeVersion + "-quote"}
@@ -512,12 +393,8 @@ export default function SlatePage() {
             >
               "{activeVersion === "origin" ? originPullQuote : genesisPullQuote}"
             </blockquote>
-            <div
-              className={`border-t pt-6 ${
-                isGenesis ? "border-[#749bd0]/25" : "border-[#141413]/15"
-              }`}
-            >
-              <div className="font-mono-anthropic text-[10px] tracking-[0.18em] uppercase text-[var(--text-charcoal)]">
+            <div className="border-t pt-6 border-[#d97757]/25">
+              <div className="font-mono-anthropic text-[10px] tracking-[0.18em] uppercase text-[var(--text-charcoal)] leading-relaxed break-words">
                 {activeVersion === "origin" ? originTechStack : genesisTechStack}
               </div>
             </div>
@@ -526,7 +403,7 @@ export default function SlatePage() {
 
         {/* ─── DARK CTA STRIP ─── */}
         <section
-          className="px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 py-20 lg:py-28"
+          className="px-4 sm:px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 py-14 sm:py-20 lg:py-28"
           style={{ backgroundColor: "#141413" }}
         >
           <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
@@ -534,7 +411,7 @@ export default function SlatePage() {
             {/* Left: statement */}
             <div className="space-y-3 max-w-lg">
               <h2 className="font-serif-anthropic text-3xl lg:text-4xl font-normal leading-[1.15] text-[#faf9f5]">
-                Built for iOS.<br />Crafted with precision.
+                Built for iOS.
               </h2>
               <p className="font-serif-anthropic text-base leading-[1.7] text-[#faf9f5]/75">
                 Both Slate Origin and Slate Genesis are source-available for personal study, code inspection, and architectural evaluation. Explore the full implementations on GitHub.
@@ -542,14 +419,14 @@ export default function SlatePage() {
             </div>
 
             {/* Right: actions */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <div className="w-full lg:w-auto flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 lg:justify-end">
               <a
                 href="https://github.com/sheharanayanananda/Slate/tree/v2"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 px-8 py-3 font-sans-anthropic font-semibold text-xs tracking-[0.05em] uppercase transition-colors rounded-xl ${
+                className={`inline-flex items-center justify-center whitespace-nowrap gap-2 px-8 py-3 font-sans-anthropic font-semibold text-xs tracking-[0.05em] uppercase transition-colors rounded-xl ${
                   isGenesis
-                    ? "bg-[#749bd0] hover:bg-[#5d85be] text-[#faf9f5]"
+                    ? "bg-[#d97757] hover:bg-[#c6613f] text-[#faf9f5]"
                     : "border border-white/20 hover:border-white/40 text-[#faf9f5]"
                 }`}
               >
@@ -560,7 +437,7 @@ export default function SlatePage() {
                 href="https://github.com/sheharanayanananda/Slate"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 px-8 py-3 font-sans-anthropic font-semibold text-xs tracking-[0.05em] uppercase transition-colors rounded-xl ${
+                className={`inline-flex items-center justify-center whitespace-nowrap gap-2 px-8 py-3 font-sans-anthropic font-semibold text-xs tracking-[0.05em] uppercase transition-colors rounded-xl ${
                   !isGenesis
                     ? "bg-[#d97757] hover:bg-[#c6613f] text-[#faf9f5]"
                     : "border border-white/20 hover:border-white/40 text-[#faf9f5]"
