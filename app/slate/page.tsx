@@ -4,9 +4,8 @@ import { useEffect, useState, useRef } from "react";
 import { Github, ArrowUpRight } from "lucide-react";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
-import GenesisFlipVisual from "../components/GenesisFlipVisual";
-import OriginFlipVisual from "../components/OriginFlipVisual";
 import SlateHeroCanvas from "../components/SlateHeroCanvas";
+import SlateMockupsSection from "../components/SlateMockupsSection";
 
 export default function SlatePage() {
   const [mounted, setMounted] = useState(false);
@@ -83,9 +82,9 @@ export default function SlatePage() {
     },
     {
       index: "04",
-      title: "Pure-Swift Ingestion & Offline KaTeX",
+      title: "Zero-Dependency Ingestion & Offline KaTeX",
       description:
-        "Hand-rolled pure-Swift binary ZIP decompressor using Apple's Compression framework (COMPRESSION_ZLIB) and SAX XML parsing for DOCX and XLSX spreadsheets without external packages, paired with bundled offline KaTeX equation rendering.",
+        "Built strictly with native Apple frameworks and zero external packages. Hand-rolled pure-Swift binary ZIP decompression (COMPRESSION_ZLIB) and SAX XML parsing for PDF, DOCX, and XLSX files, paired with bundled offline KaTeX math rendering.",
     },
   ];
 
@@ -121,13 +120,13 @@ export default function SlatePage() {
   const genesisStats = [
     { value: "iOS 26+", label: "Platform" },
     { value: "Swift", label: "Language" },
-    { value: "Source-Available", label: "License" },
+    { value: "Apache 2.0", label: "License" },
   ];
 
   const originStats = [
     { value: "iOS 26+", label: "Platform" },
     { value: "Swift", label: "Language" },
-    { value: "Source-Available", label: "License" },
+    { value: "Apache 2.0", label: "License" },
   ];
 
   const currentStats = activeVersion === "genesis" ? genesisStats : originStats;
@@ -137,7 +136,7 @@ export default function SlatePage() {
   const originPullQuote =
     "A local-first, distraction-free native writing environment where your thoughts are encrypted, private, and entirely yours.";
 
-  const genesisTechStack = "Swift · SwiftUI · SwiftData · Ollama Cloud API · WebKit (KaTeX) · Compression · PDFKit · Apple Security";
+  const genesisTechStack = "Swift · SwiftUI · SwiftData · UIKit · WebKit (KaTeX) · VisionKit · Compression · PDFKit · Security";
   const originTechStack = "Swift · SwiftUI · SwiftData · VisionKit · PDFKit · Apple Security";
 
   const isGenesis = activeVersion === "genesis";
@@ -275,10 +274,10 @@ export default function SlatePage() {
         >
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-16 lg:gap-24 items-center">
 
-            {/* Left Visual: 3D Photometric Dusk Moon in Genesis vs. 3D Butterflies "S" in Origin */}
+            {/* Left Visual: Official iOS App Icon */}
             <div
               key={activeVersion + "-visual"}
-              className={`relative w-full max-w-[420px] mx-auto lg:mx-0 aspect-square ${
+              className={`relative w-full max-w-[340px] mx-auto lg:mx-0 aspect-square flex items-center justify-center ${
                 mounted
                   ? animDir === "right"
                     ? "animate-slide-blur-right"
@@ -286,13 +285,12 @@ export default function SlatePage() {
                   : ""
               }`}
             >
-              {isGenesis ? (
-                /* Genesis Visual: 3D Flip between Animated Botanical Sprout & App Logo */
-                <GenesisFlipVisual />
-              ) : (
-                /* Origin Visual: 3D Flip between Animated Butterflies "S" & App Logo */
-                <OriginFlipVisual />
-              )}
+              <img
+                src={isGenesis ? "/slate_genesis_logo.png" : "/slate_origin_logo.png"}
+                alt={isGenesis ? "Slate Genesis App Icon" : "Slate Origin App Icon"}
+                className="w-[240px] h-[240px] sm:w-[290px] sm:h-[290px] lg:w-[330px] lg:h-[330px] rounded-[22.5%] object-contain drop-shadow-[0_18px_40px_rgba(20,20,19,0.14)] select-none"
+                draggable={false}
+              />
             </div>
 
             {/* Right: version identity */}
@@ -347,6 +345,13 @@ export default function SlatePage() {
 
           </div>
         </section>
+
+        {/* ─── APP MOCKUPS ─── */}
+        <SlateMockupsSection
+          activeVersion={activeVersion}
+          mounted={mounted}
+          animDir={animDir}
+        />
 
         {/* ─── FEATURES ─── */}
         <section className="px-4 sm:px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 py-14 sm:py-20 lg:py-28 bg-[#faf9f5]">
@@ -442,7 +447,7 @@ export default function SlatePage() {
                 Built for iOS.
               </h2>
               <p className="font-serif-anthropic text-base leading-[1.7] text-[#faf9f5]/75">
-                Both Slate Origin and Slate Genesis are source-available for personal study, code inspection, and architectural evaluation. Explore the full implementations on GitHub.
+                Both Slate Origin and Slate Genesis are open-source under the Apache License 2.0. Explore the full native Swift implementations on GitHub.
               </p>
             </div>
 
