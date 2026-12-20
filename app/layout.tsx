@@ -319,7 +319,18 @@ export default function RootLayout({
                       "applicationCategory": "ProductivityApplication",
                       "description": "Intelligent notes app for iPhone built with SwiftUI, featuring a hybrid block canvas, 3 tuned Ollama streaming tiers, offline KaTeX math, and SwiftData persistence.",
                       "url": "https://shehara.dayzsolutions.com/slate?v=genesis",
+                      "license": "https://www.apache.org/licenses/LICENSE-2.0",
                       "sameAs": "https://github.com/sheharanayanananda/Slate"
+                    },
+                    {
+                      "@type": "SoftwareApplication",
+                      "name": "Aristotle",
+                      "operatingSystem": "macOS",
+                      "applicationCategory": "UtilitiesApplication",
+                      "description": "Fast, native macOS menu-bar symbol picker (Option + Space) with Fuse-Swift ranked fuzzy search and zero-clipboard Unicode insertion.",
+                      "url": "https://shehara.dayzsolutions.com/aristotle",
+                      "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+                      "sameAs": "https://github.com/sheharanayanananda/Aristotle"
                     },
                     {
                       "@type": "SoftwareApplication",

@@ -29,7 +29,7 @@ export default function AristotleShowcase() {
 
           <h1 className="font-serif-anthropic font-normal leading-[1.2] md:leading-[1.1] text-center text-[#141413] [text-shadow:_0_1px_16px_rgba(250,249,245,0.95),_0_0_8px_rgba(250,249,245,0.9)]">
             <span className="text-2xl md:text-3xl lg:text-4xl block mb-1.5 text-[#5A5852] font-medium">
-              Coming Soon
+              Now Available
             </span>
             <span className="text-4xl md:text-5xl lg:text-6xl block font-normal whitespace-nowrap text-[#141413]">
               Aristotle
@@ -53,13 +53,16 @@ export default function AristotleShowcase() {
           </div>
 
           <p className="text-sm md:text-base text-[#141413] leading-relaxed font-serif-anthropic [text-shadow:_0_1px_14px_rgba(250,249,245,0.95),_0_0_6px_rgba(250,249,245,0.9)]">
-            A native macOS input method for typing mathematical and Greek symbols effortlessly across any app with in-place search.
+            A fast, native macOS menu-bar symbol picker (Option + Space) with Fuse-Swift fuzzy search and zero-clipboard Unicode insertion.
           </p>
 
           <div className="pt-2 md:pt-4">
-            <span className="flex items-center justify-center bg-[#141413] text-[#faf9f5] px-5 py-3 rounded-xl font-sans-anthropic text-sm shadow-sm">
-              Coming Soon
-            </span>
+            <a
+              href="/aristotle"
+              className="flex items-center justify-center bg-[#141413] text-[#faf9f5] hover:bg-[#141413]/85 px-5 py-3 rounded-xl font-sans-anthropic text-sm transition-all duration-200 shadow-sm"
+            >
+              Explore Aristotle
+            </a>
           </div>
         </div>
 

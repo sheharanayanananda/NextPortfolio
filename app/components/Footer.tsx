@@ -42,6 +42,11 @@ export default function Footer({ className = "" }: { className?: string } = {}) 
                 </Link>
               </li>
               <li>
+                <Link href="/aristotle" className="hover:text-[var(--text-charcoal)] transition-colors duration-300">
+                  Aristotle
+                </Link>
+              </li>
+              <li>
                 <Link href="/#projects" className="hover:text-[var(--text-charcoal)] transition-colors duration-300">
                   Craft
                 </Link>

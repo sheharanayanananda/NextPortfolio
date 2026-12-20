@@ -6,9 +6,27 @@ export default function ProjectsShowcaseStatic() {
       title: "Slate Genesis",
       category: "Native iOS · Hybrid Block Editor · GenUI",
       heroTech: ["SwiftUI", "SwiftData", "Ollama Cloud", "KaTeX"],
-      description: "Intelligent notes app for iOS rebuilt on a hybrid block canvas. Powered by cloud models from Ollama with 3 tuned tiers (Flash, Creative, Pro), offline KaTeX math, and pure-Swift document parsing.",
+      description: "Open-source (Apache 2.0) intelligent notes app for iOS rebuilt on a hybrid block canvas with zero external packages. Powered by Ollama Cloud (Flash, Creative, Pro), offline KaTeX math, and pure-Swift document parsing.",
       badge: "Active Priority",
       badgeType: "priority",
+      repoStatus: "public"
+    },
+    {
+      title: "Slate Origin",
+      category: "Native iOS · Local-First",
+      heroTech: ["SwiftUI", "SwiftData", "VisionKit", "Local-First"],
+      description: "Local-first native iOS writing and note-taking environment with encrypted storage, VisionKit document scanning, and Scribe voice dictation. (Archived · Legacy Foundation)",
+      badge: "Archived Foundation",
+      badgeType: "archived",
+      repoStatus: "public"
+    },
+    {
+      title: "Aristotle",
+      category: "Native macOS · Menu-Bar Symbol Picker",
+      heroTech: ["Swift", "SwiftUI", "CGEventTap", "Fuse-Swift"],
+      description: "Fast, native macOS menu-bar symbol picker (Option + Space) with Fuse-Swift ranked fuzzy search across 122+ Greek, math, and logic symbols and zero-clipboard Unicode insertion.",
+      badge: "v1.0 Released",
+      badgeType: "opensource",
       repoStatus: "public"
     },
     {
@@ -19,15 +37,6 @@ export default function ProjectsShowcaseStatic() {
       badge: "Client Platform",
       badgeType: "client",
       repoStatus: "private"
-    },
-    {
-      title: "Slate Origin",
-      category: "Native iOS · Local-First",
-      heroTech: ["SwiftUI", "SwiftData", "VisionKit", "Local-First"],
-      description: "Local-first native iOS writing and note-taking environment with encrypted storage, VisionKit document scanning, and Scribe voice dictation. (Archived · Legacy Foundation)",
-      badge: "Archived Foundation",
-      badgeType: "archived",
-      repoStatus: "public"
     },
     {
       title: "ECore Web & Mobile",

@@ -308,13 +308,28 @@ body {
   will-change: transform, opacity;
 }
 
+@keyframes slideshow-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-slideshow-progress {
+  transform-origin: left center;
+  animation: slideshow-progress 4.2s linear forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-rise,
   .animate-hero-rise-delay-1,
   .animate-hero-rise-delay-2,
   .animate-scroll-line,
   .animate-tampere-wave,
-  .animate-tampere-wave-echo {
+  .animate-tampere-wave-echo,
+  .animate-slideshow-progress {
     animation: none !important;
   }
 }

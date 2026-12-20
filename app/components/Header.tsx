@@ -43,7 +43,8 @@ export default function Header() {
   const menuItems = [
     { label: "Intro", href: "/#hero" },
     { label: "About", href: "/#about" },
-    { label: "Slate", href: "/slate" },
+    { label: "Slate", href: "/slate", workIndex: "01" },
+    { label: "Aristotle", href: "/aristotle", workIndex: "02" },
     { label: "Projects", href: "/#projects" },
     { label: "Experience", href: "/#experience" },
     { label: "Education", href: "/#education" },
@@ -86,15 +87,45 @@ export default function Header() {
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center space-x-4 lg:space-x-6 xl:space-x-8">
-          {menuItems.map((item) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              className={`font-mono-anthropic text-[12px] font-medium tracking-[0.04em] uppercase transition-all duration-300 ${navLinkClass}`}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {menuItems.map((item) => {
+            const isActive = pathname === item.href;
+            if (item.workIndex) {
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className={`group relative inline-flex items-baseline gap-0.5 pb-0.5 font-serif-anthropic italic text-[16px] tracking-[-0.01em] transition-colors duration-300 ${
+                    isActive
+                      ? "text-[#d97757]"
+                      : "text-[#141413] hover:text-[#c6613f]"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <sup className="font-mono-anthropic not-italic text-[9px] font-medium text-[#d97757] tracking-normal transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    {item.workIndex}
+                  </sup>
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute left-0 right-0 bottom-0 h-[1.5px] bg-[#d97757] origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isActive
+                        ? "scale-x-100"
+                        : "scale-x-[0.35] opacity-60 group-hover:scale-x-100 group-hover:opacity-100"
+                    }`}
+                  />
+                </Link>
+              );
+            }
+
+            return (
+              <Link
+                key={item.label}
+                href={item.href}
+                className={`font-mono-anthropic text-[12px] font-medium tracking-[0.04em] uppercase transition-all duration-300 ${navLinkClass}`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Mobile Menu Button with Animated CSS Hamburger Icon */}
@@ -130,16 +161,44 @@ export default function Header() {
               : "animate-menu-close"
           }`}
         >
-          {menuItems.map((item) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              onClick={() => setIsOpen(false)}
-              className="font-mono-anthropic text-[13px] font-semibold tracking-[0.06em] uppercase text-[var(--text-charcoal)] hover:text-[var(--accent-rust)] py-2 border-b border-[var(--border-light)]/30 last:border-b-0 transition-colors"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {menuItems.map((item) => {
+            const isActive = pathname === item.href;
+            if (item.workIndex) {
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setIsOpen(false)}
+                  className={`flex items-baseline justify-between py-2 border-b border-[var(--border-light)]/30 last:border-b-0 transition-colors ${
+                    isActive
+                      ? "text-[#d97757]"
+                      : "text-[var(--text-charcoal)] hover:text-[#c6613f]"
+                  }`}
+                >
+                  <span className="font-serif-anthropic italic text-[17px] tracking-[-0.01em]">
+                    {item.label}
+                    <sup className="ml-0.5 font-mono-anthropic not-italic text-[9px] text-[#d97757]">
+                      {item.workIndex}
+                    </sup>
+                  </span>
+                  <span className="font-mono-anthropic text-[10px] tracking-[0.12em] uppercase text-[#d97757]/80">
+                    ↗
+                  </span>
+                </Link>
+              );
+            }
+
+            return (
+              <Link
+                key={item.label}
+                href={item.href}
+                onClick={() => setIsOpen(false)}
+                className="font-mono-anthropic text-[13px] font-semibold tracking-[0.06em] uppercase text-[var(--text-charcoal)] hover:text-[var(--accent-rust)] py-2 border-b border-[var(--border-light)]/30 last:border-b-0 transition-colors"
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </div>
       </div>
     </header>
