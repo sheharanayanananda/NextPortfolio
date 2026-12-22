@@ -3,7 +3,7 @@
 import { ArrowUpRight, Download, Github } from "lucide-react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import MathSymbolsSky from "../components/MathSymbolsSky";
+import AristotleConstellation from "../components/AristotleConstellation";
 import AristotleMockupsSection from "../components/AristotleMockupsSection";
 
 const FEATURES = [
@@ -54,31 +54,31 @@ export default function AristotlePage() {
       <main className="flex-1">
         {/* ─── HERO ─── */}
         <section className="relative min-h-[calc(100svh-69px)] flex flex-col justify-between px-4 sm:px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32 pt-5 pb-7 sm:pt-7 sm:pb-9 overflow-hidden">
-          <MathSymbolsSky />
+          <AristotleConstellation />
 
-          {/* Soft diffused center readability backdrop */}
+          {/* Soft localized left-side readability backdrop (keeps center & right wide open for 3-body orbits) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_62%_56%_at_50%_48%,rgba(250,249,245,0.92)_0%,rgba(250,249,245,0.68)_48%,rgba(250,249,245,0)_78%)] z-[1]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_50%_at_50%_48%,rgba(250,249,245,0.88)_0%,rgba(250,249,245,0)_75%)] md:bg-[radial-gradient(ellipse_42%_60%_at_18%_50%,rgba(250,249,245,0.92)_0%,rgba(250,249,245,0.65)_48%,rgba(250,249,245,0)_80%)] z-[1]"
           />
 
           <div aria-hidden="true" className="h-2 sm:h-4" />
 
-          {/* Center Monumental Wordmark & CTAs */}
-          <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center py-10 sm:py-14 gap-7 sm:gap-9">
-            <div className="space-y-4 sm:space-y-6">
+          {/* Left-Aligned Editorial Wordmark & CTAs on md+ (leaves center open for 3-Body Problem) */}
+          <div className="relative z-10 flex-1 flex flex-col items-center md:items-start justify-center text-center md:text-left py-8 sm:py-12 gap-6 sm:gap-7 md:max-w-md">
+            <div className="space-y-4 sm:space-y-5">
               <h1
-                className="animate-hero-rise font-serif-anthropic font-normal leading-[0.88] tracking-[-0.035em] text-[var(--text-charcoal)] select-none"
-                style={{ fontSize: "clamp(3.75rem, 13.5vw, 11.5rem)" }}
+                className="animate-hero-rise font-serif-anthropic font-normal leading-[0.9] tracking-[-0.035em] text-[var(--text-charcoal)] select-none"
+                style={{ fontSize: "clamp(3.25rem, 7vw, 5.75rem)" }}
               >
                 Aristotle
               </h1>
 
-              <div className="animate-hero-rise-delay-1 flex flex-col items-center gap-3.5">
+              <div className="animate-hero-rise-delay-1 flex flex-col items-center md:items-start gap-3">
                 <div className="w-8 h-px bg-[#d97757]/50" />
                 <p
-                  className="font-serif-anthropic font-normal text-[var(--text-charcoal)]/70 leading-[1.45] max-w-md mx-auto"
-                  style={{ fontSize: "clamp(1.125rem, 2vw, 1.5rem)" }}
+                  className="font-serif-anthropic font-normal text-[var(--text-charcoal)]/70 leading-[1.45] max-w-sm mx-auto md:mx-0"
+                  style={{ fontSize: "clamp(1.0625rem, 1.65vw, 1.35rem)" }}
                 >
                   Write beyond the ordinary.
                 </p>
@@ -86,12 +86,12 @@ export default function AristotlePage() {
             </div>
 
             {/* CTAs */}
-            <div className="animate-hero-rise-delay-2 w-full max-w-xs sm:max-w-none sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-1">
+            <div className="animate-hero-rise-delay-2 w-full max-w-xs sm:max-w-none sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-center md:justify-start gap-3 pt-1">
               <a
                 href="https://github.com/sheharanayanananda/Aristotle/releases/tag/v1.0"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center gap-2 min-w-[184px] px-7 py-3 font-sans-anthropic font-semibold text-xs tracking-[0.05em] uppercase transition-all duration-300 rounded-xl border hover:-translate-y-0.5 bg-[#d97757] text-[#faf9f5] border-transparent hover:bg-[#c6613f] shadow-[0_6px_20px_rgba(217,119,87,0.22)]"
+                className="group inline-flex items-center justify-center gap-2 min-w-[168px] px-5 py-2.5 font-sans-anthropic font-semibold text-xs tracking-[0.05em] uppercase transition-all duration-300 rounded-xl border hover:-translate-y-0.5 bg-[#d97757] text-[#faf9f5] border-transparent hover:bg-[#c6613f] shadow-[0_6px_20px_rgba(217,119,87,0.22)]"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download v1.0</span>
@@ -101,7 +101,7 @@ export default function AristotlePage() {
                 href="https://github.com/sheharanayanananda/Aristotle"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center gap-2 min-w-[184px] px-7 py-3 font-sans-anthropic font-semibold text-xs tracking-[0.05em] uppercase transition-all duration-300 rounded-xl border hover:-translate-y-0.5 bg-[#faf9f5]/85 text-[#141413] border-[#141413]/25 hover:border-[#141413] hover:bg-[#141413] hover:text-[#faf9f5]"
+                className="group inline-flex items-center justify-center gap-2 min-w-[168px] px-5 py-2.5 font-sans-anthropic font-semibold text-xs tracking-[0.05em] uppercase transition-all duration-300 rounded-xl border hover:-translate-y-0.5 bg-[#faf9f5]/85 text-[#141413] border-[#141413]/25 hover:border-[#141413] hover:bg-[#141413] hover:text-[#faf9f5]"
               >
                 <Github className="w-3.5 h-3.5" />
                 <span>View on GitHub</span>

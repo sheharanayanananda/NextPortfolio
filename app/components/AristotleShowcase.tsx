@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import MathSymbolsSky from "./MathSymbolsSky";
+import AristotleConstellation from "./AristotleConstellation";
 
 export default function AristotleShowcase() {
   return (
@@ -16,8 +16,8 @@ export default function AristotleShowcase() {
         className="w-full lg:min-h-[400px] xl:min-h-[460px] bg-[#faf9f5] border border-[var(--border-light)] rounded-[32px] shadow-[0_12px_36px_rgba(20,20,19,0.12)] py-12 px-6 md:py-16 md:px-12 lg:py-25 lg:px-16 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20 items-center justify-items-center relative overflow-hidden select-none"
       >
         
-        {/* Moving Mathematical Symbols WebGL2 Sky (getinsomnia.app-style) */}
-        <MathSymbolsSky key="aristotle-math-sky-v4" />
+        {/* Moving Mathematical Symbols Constellation */}
+        <AristotleConstellation compact />
 
         {/* Left Column | Editorial Info */}
         <div className="relative flex flex-col justify-center items-center text-center gap-4 md:gap-5 lg:gap-6 z-10 max-w-md lg:max-w-2xl w-full">
