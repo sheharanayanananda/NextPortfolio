@@ -40,13 +40,6 @@ const STATS = [
 ];
 
 export default function AristotlePage() {
-  const scrollToIdentity = () => {
-    const el = document.getElementById("aristotle-identity");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   return (
     <div className="min-h-screen overflow-x-clip flex flex-col font-sans-anthropic bg-[#faf9f5] text-[#141413] selection:bg-[#d97757]/25 selection:text-[#141413]">
       <Header />
@@ -110,22 +103,7 @@ export default function AristotlePage() {
             </div>
           </div>
 
-          {/* Functional Scroll Cue */}
-          <div className="relative z-10 flex justify-center pt-2">
-            <button
-              type="button"
-              onClick={scrollToIdentity}
-              aria-label="Scroll to Aristotle details"
-              className="group inline-flex flex-col items-center gap-2 text-[var(--text-charcoal)]/50 hover:text-[var(--text-charcoal)] transition-colors duration-300 cursor-pointer focus:outline-none"
-            >
-              <div className="relative w-px h-7 sm:h-9 bg-[var(--text-charcoal)]/20 overflow-hidden">
-                <div className="animate-scroll-line w-full h-1/2 bg-[#d97757]" />
-              </div>
-              <span className="font-mono-anthropic text-[9px] tracking-[0.22em] uppercase">
-                Explore
-              </span>
-            </button>
-          </div>
+          <div aria-hidden="true" className="h-2 sm:h-4" />
         </section>
 
         {/* ─── PRODUCT IDENTITY ─── */}

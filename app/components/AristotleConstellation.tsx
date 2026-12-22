@@ -5,6 +5,7 @@ import {
   Choreography,
   EraStatus,
   FollowTarget,
+  PlanetPhysicsMode,
   SunBody,
   ThreeBodyState,
   createThreeBodyState,
@@ -24,7 +25,6 @@ const CHOREOGRAPHY_LABELS: Record<Choreography, string> = {
 };
 
 const FOLLOW_ORDER: FollowTarget[] = [
-  "off",
   "system",
   "sun0",
   "sun1",
@@ -32,13 +32,51 @@ const FOLLOW_ORDER: FollowTarget[] = [
   "planet",
 ];
 const FOLLOW_LABELS: Record<FollowTarget, string> = {
-  off: "Off",
   system: "System",
   sun0: "Sun I",
   sun1: "Sun II",
   sun2: "Sun III",
   planet: "Trisolaris",
 };
+
+const PHYSICS_ORDER: PlanetPhysicsMode[] = ["stable", "realistic"];
+const PHYSICS_LABELS: Record<PlanetPhysicsMode, string> = {
+  stable: "Stable",
+  realistic: "Realistic",
+};
+const SPEED_UNIT_KM_S = 29.7847;
+const AU_IN_KM = 149_597_870.7;
+
+function computeDynamicRuler(
+  pxPerAU: number,
+  unit: "AU" | "km"
+): { barPx: number; label: string } {
+  const targetPx = 76;
+  const unitsPerAU = unit === "AU" ? 1 : AU_IN_KM;
+  const rawUnits = (targetPx / Math.max(1, pxPerAU)) * unitsPerAU;
+
+  const exp = Math.floor(Math.log10(Math.max(1e-6, rawUnits)));
+  const pow10 = Math.pow(10, exp);
+  const norm = rawUnits / pow10;
+  const niceNorm = norm < 1.5 ? 1 : norm < 3.5 ? 2 : norm < 7.5 ? 5 : 10;
+  const niceUnits = niceNorm * pow10;
+
+  const barPx = Math.max(
+    36,
+    Math.min(130, (niceUnits / unitsPerAU) * pxPerAU)
+  );
+
+  let label: string;
+  if (unit === "AU") {
+    label = `${niceUnits >= 1 ? niceUnits.toFixed(0) : Number(niceUnits.toPrecision(2))} AU`;
+  } else {
+    if (niceUnits >= 1e9) label = `${(niceUnits / 1e9).toFixed(niceUnits % 1e9 === 0 ? 0 : 1)}B km`;
+    else if (niceUnits >= 1e6) label = `${(niceUnits / 1e6).toFixed(niceUnits % 1e6 === 0 ? 0 : 1)}M km`;
+    else label = `${(niceUnits / 1e3).toFixed(0)}K km`;
+  }
+
+  return { barPx, label };
+}
 
 interface AristotleConstellationProps {
   compact?: boolean;
@@ -49,30 +87,25 @@ export default function AristotleConstellation({
 }: AristotleConstellationProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const simRef = useRef<ThreeBodyState | null>(null);
-  const showVectorsRef = useRef<boolean>(!compact);
-  const followRef = useRef<FollowTarget>("off");
-  const autoZoomRef = useRef<boolean>(false);
+  const followRef = useRef<FollowTarget>("system");
   const scaleRef = useRef<number>(0);
+  const physicsModeRef = useRef<PlanetPhysicsMode>("stable");
+  const scaleUnitRef = useRef<"AU" | "km">("km");
+  const scaleLabelRef = useRef<HTMLSpanElement | null>(null);
+  const scaleBarRef = useRef<HTMLSpanElement | null>(null);
   const eraRef = useRef<EraStatus>("STABLE ERA");
 
-  const [showVectors, setShowVectors] = useState<boolean>(!compact);
-  const [choreography, setChoreography] = useState<Choreography>("binary");
-  const [followTarget, setFollowTarget] = useState<FollowTarget>("off");
-  const [autoZoom, setAutoZoom] = useState<boolean>(false);
+  const [choreography, setChoreography] = useState<Choreography>("figure8");
+  const [followTarget, setFollowTarget] = useState<FollowTarget>("system");
+  const [physicsMode, setPhysicsMode] = useState<PlanetPhysicsMode>("stable");
+  const [scaleUnit, setScaleUnit] = useState<"AU" | "km">("km");
   const [era, setEra] = useState<EraStatus>("STABLE ERA");
 
-  const handleToggleVectors = useCallback(() => {
-    setShowVectors((prev) => {
-      const next = !prev;
-      showVectorsRef.current = next;
-      return next;
-    });
-  }, []);
-
-  const handleToggleAutoZoom = useCallback(() => {
-    setAutoZoom((prev) => {
-      const next = !prev;
-      autoZoomRef.current = next;
+  const handleCyclePhysics = useCallback(() => {
+    setPhysicsMode((prev) => {
+      const next =
+        PHYSICS_ORDER[(PHYSICS_ORDER.indexOf(prev) + 1) % PHYSICS_ORDER.length];
+      physicsModeRef.current = next;
       return next;
     });
   }, []);
@@ -100,7 +133,7 @@ export default function AristotleConstellation({
   }, []);
 
   const handleReset = useCallback(() => {
-    simRef.current = createThreeBodyState(choreography);
+    simRef.current = createThreeBodyState(choreography, true);
     eraRef.current = simRef.current.era;
     setEra(simRef.current.era);
   }, [choreography]);
@@ -123,7 +156,7 @@ export default function AristotleConstellation({
     const mouse = { x: -9999, y: -9999, active: false };
 
     if (!simRef.current) {
-      simRef.current = createThreeBodyState("binary");
+      simRef.current = createThreeBodyState("figure8");
     }
 
     const resize = () => {
@@ -204,27 +237,26 @@ export default function AristotleConstellation({
     const drawSun = (s: SunBody, sx: number, sy: number, isHovered: boolean) => {
       ctx.save();
 
-      // Subtle warm parchment disc behind glyph so sweeping trails remain clean
       ctx.fillStyle = "#faf9f5";
       ctx.beginPath();
       ctx.arc(sx, sy, s.radius - 2, 0, Math.PI * 2);
       ctx.fill();
 
-      // Rotating ASCII corona rays
       ctx.font = '500 10px "JetBrains Mono", monospace';
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillStyle = s.color;
+      ctx.fillStyle = "#d97757";
       for (let k = 0; k < CORONA_GLYPHS.length; k++) {
         const a = s.phase + (k / CORONA_GLYPHS.length) * Math.PI * 2;
-        const rx = sx + Math.cos(a) * (s.radius + 3);
-        const ry = sy + Math.sin(a) * (s.radius + 3);
-        ctx.fillText(CORONA_GLYPHS[k], rx, ry);
+        ctx.fillText(
+          CORONA_GLYPHS[k],
+          sx + Math.cos(a) * (s.radius + 3),
+          sy + Math.sin(a) * (s.radius + 3)
+        );
       }
 
-      // Core glyph at 100% opacity
       ctx.font = '600 20px "Georgia", "Times New Roman", serif';
-      ctx.fillStyle = isHovered ? "#d97757" : s.color;
+      ctx.fillStyle = isHovered ? "#c6613f" : "#d97757";
       ctx.fillText(s.glyph, sx, sy);
 
       if (isHovered) drawTargetBrackets(sx, sy, s.radius);
@@ -287,7 +319,15 @@ export default function AristotleConstellation({
       if (!sim) return;
 
       if (!reducedMotion && !document.hidden) {
-        stepThreeBody(sim, dt, width, height, compact, followRef.current);
+        stepThreeBody(
+          sim,
+          dt,
+          width,
+          height,
+          compact,
+          followRef.current,
+          physicsModeRef.current
+        );
         if (sim.era !== eraRef.current) {
           eraRef.current = sim.era;
           setEra(sim.era);
@@ -296,27 +336,45 @@ export default function AristotleConstellation({
 
       ctx.clearRect(0, 0, width, height);
 
-      const { cx, cy, scale: baseScale } = getViewportTransform(width, height, compact);
+      const { cx, cy, scale: baseScale } = getViewportTransform(
+        width,
+        height,
+        compact
+      );
       if (scaleRef.current === 0) scaleRef.current = baseScale;
 
       let targetScale = baseScale;
-      if (autoZoomRef.current) {
-        let maxDx = 0.85;
-        let maxDy = 0.85;
-        for (const s of sim.suns) {
-          maxDx = Math.max(maxDx, Math.abs(s.x - sim.camX) + 0.18);
-          maxDy = Math.max(maxDy, Math.abs(s.y - sim.camY) + 0.18);
-        }
-        maxDx = Math.max(maxDx, Math.abs(sim.planet.x - sim.camX) + 0.15);
-        maxDy = Math.max(maxDy, Math.abs(sim.planet.y - sim.camY) + 0.15);
+      if (!compact) {
+        const availLeft = Math.max(60, cx - 44);
+        const availRight = Math.max(60, width - cx - 44);
+        const availTop = Math.max(60, cy - 40);
+        const availBottom = Math.max(60, height - cy - 64);
 
-        const fitX = (width * 0.40) / maxDx;
-        const fitY = (height * 0.40) / maxDy;
-        targetScale = Math.max(24, Math.min(baseScale, fitX, fitY));
+        let fitScale = baseScale * 1.22;
+        const bodiesToFit: Array<{ x: number; y: number }> = sim.suns.filter(
+          (s) => s.alive
+        );
+        if (sim.planet.alive) bodiesToFit.push(sim.planet);
+
+        for (const b of bodiesToFit) {
+          const dx = b.x - sim.camX;
+          const dy = b.y - sim.camY;
+          const reqX = (dx >= 0 ? availRight : availLeft) / (Math.abs(dx) + 0.14);
+          const reqY = (dy >= 0 ? availBottom : availTop) / (Math.abs(dy) + 0.14);
+          fitScale = Math.min(fitScale, reqX, reqY);
+        }
+        targetScale = Math.max(8, fitScale);
       }
-      const zoomLerp = 1 - Math.exp(-3.5 * dt);
+      const zoomRate = targetScale < scaleRef.current ? 8.0 : 3.2;
+      const zoomLerp = 1 - Math.exp(-zoomRate * dt);
       scaleRef.current += (targetScale - scaleRef.current) * zoomLerp;
       const scale = scaleRef.current;
+
+      if (scaleBarRef.current && scaleLabelRef.current) {
+        const ruler = computeDynamicRuler(scale, scaleUnitRef.current);
+        scaleBarRef.current.style.width = `${ruler.barPx.toFixed(1)}px`;
+        scaleLabelRef.current.textContent = ruler.label;
+      }
 
       const toScreenX = (wx: number) => cx + (wx - sim.camX) * scale;
       const toScreenY = (wy: number) => cy + (wy - sim.camY) * scale;
@@ -330,100 +388,72 @@ export default function AristotleConstellation({
         y: toScreenY(sim.planet.y),
       };
 
-      // 0. World-space Spacetime Fabric dot grid with gravitational curvature
-      const gridSpacing = compact ? 32 : 28;
-      const worldOriginX = (sim.camX + sim.driftX) * scale;
-      const worldOriginY = (sim.camY + sim.driftY) * scale;
+      // 0. World-space Spacetime Fabric pure-dot matrix (28px at 1x, scales 1:1 with Auto-Zoom)
+      const zoomRatio = baseScale > 0 ? scale / baseScale : 1;
+      const baseGridSpacing = compact ? 32 : 28;
+      const gridSpacing = Math.max(10, baseGridSpacing * zoomRatio);
+      const worldOriginX = sim.camX * scale;
+      const worldOriginY = sim.camY * scale;
       const startX =
-        (((cx - worldOriginX) % gridSpacing) + gridSpacing) % gridSpacing;
+        (((cx - worldOriginX) % gridSpacing) + gridSpacing) % gridSpacing -
+        gridSpacing * 3;
       const startY =
-        (((cy - worldOriginY) % gridSpacing) + gridSpacing) % gridSpacing;
+        (((cy - worldOriginY) % gridSpacing) + gridSpacing) % gridSpacing -
+        gridSpacing * 3;
+      const endX = width + gridSpacing * 3;
+      const endY = height + gridSpacing * 3;
+      const rWell = 105 * zoomRatio;
+      const rWell2 = rWell * rWell;
+      const alphaMax = 0.48;
 
       ctx.save();
-      for (let gx = startX; gx < width; gx += gridSpacing) {
-        for (let gy = startY; gy < height; gy += gridSpacing) {
+      for (let gx = startX; gx <= endX; gx += gridSpacing) {
+        for (let gy = startY; gy <= endY; gy += gridSpacing) {
           let dispX = 0;
           let dispY = 0;
           let well = 0;
+
           for (let i = 0; i < 3; i++) {
+            if (!sim.suns[i].alive) continue;
             const dx = sunScreen[i].x - gx;
             const dy = sunScreen[i].y - gy;
-            const d2 = dx * dx + dy * dy + 1800;
-            const d = Math.sqrt(d2);
-            const pull = (sim.suns[i].mass * 2400) / d2;
-            const frac = Math.min(0.26, pull / d);
-            dispX += dx * frac;
-            dispY += dy * frac;
-            well += pull;
+            const r2 = dx * dx + dy * dy;
+            const factor = (alphaMax * sim.suns[i].mass) / (1 + r2 / rWell2);
+            dispX += dx * factor;
+            dispY += dy * factor;
+            well += factor;
           }
 
-          const wellNorm = Math.min(1, well * 0.45);
-          const dotR = 1.05 + wellNorm * 1.1;
-          if (wellNorm > 0.25) {
-            ctx.fillStyle = `rgba(217, 119, 87, ${(0.18 + wellNorm * 0.32).toFixed(3)})`;
-          } else {
-            ctx.fillStyle = "rgba(20, 20, 19, 0.16)";
-          }
+          const px = gx + dispX;
+          const py = gy + dispY;
+          if (px < -6 || px > width + 6 || py < -6 || py > height + 6) continue;
+
+          const wellNorm = Math.min(1, well / 0.52);
+          const dotR = Math.max(
+            0.7,
+            (1.1 + wellNorm * 0.65) * Math.min(1.15, Math.sqrt(zoomRatio))
+          );
+          const alpha = 0.16 + wellNorm * 0.42;
+          ctx.fillStyle = `rgba(20, 20, 19, ${alpha.toFixed(3)})`;
           ctx.beginPath();
-          ctx.arc(gx + dispX, gy + dispY, dotR, 0, Math.PI * 2);
+          ctx.arc(px, py, dotR, 0, Math.PI * 2);
           ctx.fill();
         }
       }
-
-      // Faint world-space barycenter marker (0,0)
-      const baryX = toScreenX(0);
-      const baryY = toScreenY(0);
-      if (baryX > -20 && baryX < width + 20 && baryY > -20 && baryY < height + 20) {
-        ctx.strokeStyle = "rgba(20, 20, 19, 0.24)";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(baryX - 5, baryY);
-        ctx.lineTo(baryX + 5, baryY);
-        ctx.moveTo(baryX, baryY - 5);
-        ctx.lineTo(baryX, baryY + 5);
-        ctx.stroke();
-
-        ctx.font = '500 8px "JetBrains Mono", monospace';
-        ctx.fillStyle = "rgba(20, 20, 19, 0.32)";
-        ctx.textAlign = "left";
-        ctx.textBaseline = "top";
-        ctx.fillText("0,0", baryX + 6, baryY + 4);
-      }
       ctx.restore();
 
-      // Hover hit test
-      let hoveredSunIdx: number | null = null;
-      let hoveredPlanet = false;
-      if (mouse.active) {
-        let bestDist = Infinity;
-        sim.suns.forEach((s, i) => {
-          const d = Math.hypot(sunScreen[i].x - mouse.x, sunScreen[i].y - mouse.y);
-          if (d <= s.radius + 18 && d < bestDist) {
-            hoveredSunIdx = i;
-            bestDist = d;
-          }
-        });
-        const pd = Math.hypot(planetScreen.x - mouse.x, planetScreen.y - mouse.y);
-        if (pd <= sim.planet.radius + 18 && pd < bestDist) {
-          hoveredSunIdx = null;
-          hoveredPlanet = true;
-        }
-      }
-
-      // 1. Long tapered orbital ribbons for the 3 Suns
       sim.suns.forEach((s, i) => {
         const pts = s.trail;
         if (pts.length < 2) return;
-        const isHov = hoveredSunIdx === i;
         ctx.save();
         for (let k = 1; k < pts.length; k++) {
           const frac = k / pts.length;
           ctx.beginPath();
           ctx.moveTo(toScreenX(pts[k - 1].x), toScreenY(pts[k - 1].y));
           ctx.lineTo(toScreenX(pts[k].x), toScreenY(pts[k].y));
-          ctx.strokeStyle = s.color;
-          ctx.globalAlpha = isHov ? 0.25 + frac * 0.75 : 0.06 + frac * 0.74;
-          ctx.lineWidth = isHov ? 0.8 + frac * 2.0 : 0.5 + frac * 1.7;
+          ctx.strokeStyle = "#d97757";
+          ctx.globalAlpha = 0.06 + frac * 0.74;
+          ctx.lineWidth = 0.5 + frac * 1.7;
           ctx.stroke();
         }
         ctx.beginPath();
@@ -432,15 +462,14 @@ export default function AristotleConstellation({
           toScreenY(pts[pts.length - 1].y)
         );
         ctx.lineTo(sunScreen[i].x, sunScreen[i].y);
-        ctx.strokeStyle = s.color;
+        ctx.strokeStyle = "#d97757";
         ctx.globalAlpha = 0.85;
         ctx.lineWidth = 2.2;
         ctx.stroke();
         ctx.restore();
       });
 
-      // Trisolaris delicate hairline trail
-      if (sim.planet.trail.length >= 2) {
+      if (sim.planet.alive && sim.planet.trail.length >= 2) {
         ctx.save();
         ctx.setLineDash([2, 4]);
         ctx.beginPath();
@@ -455,16 +484,13 @@ export default function AristotleConstellation({
           );
         }
         ctx.lineTo(planetScreen.x, planetScreen.y);
-        ctx.strokeStyle = hoveredPlanet
-          ? "#d97757"
-          : "rgba(20, 20, 19, 0.35)";
-        ctx.lineWidth = hoveredPlanet ? 1.3 : 1;
+        ctx.strokeStyle = "rgba(20, 20, 19, 0.35)";
+        ctx.lineWidth = 1;
         ctx.stroke();
         ctx.restore();
       }
 
-      // 2. Gravitational triangle & net force vectors
-      const renderVectors = showVectorsRef.current || hoveredSunIdx !== null || hoveredPlanet;
+      const renderVectors = !compact;
       if (renderVectors) {
         const pairs: Array<[number, number, string]> = [
           [0, 1, "F₁₂"],
@@ -491,49 +517,54 @@ export default function AristotleConstellation({
             ctx.fillStyle = "rgba(20, 20, 19, 0.55)";
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
-            ctx.fillText(`${label}=${sim.pairwiseForces[pIdx].toFixed(2)}`, mx, my - 6);
+            ctx.fillText(
+              `${label}=${sim.pairwiseForces[pIdx].toFixed(2)}`,
+              mx,
+              my - 6
+            );
             ctx.restore();
           }
         });
         ctx.restore();
 
-        // 3-way gravitational pull tethers on Trisolaris
-        ctx.save();
-        ctx.setLineDash([2, 4]);
-        ctx.strokeStyle = hoveredPlanet
-          ? "rgba(217, 119, 87, 0.72)"
-          : "rgba(217, 119, 87, 0.34)";
-        ctx.lineWidth = 1;
-        for (let i = 0; i < 3; i++) {
-          ctx.beginPath();
-          ctx.moveTo(planetScreen.x, planetScreen.y);
-          ctx.lineTo(sunScreen[i].x, sunScreen[i].y);
-          ctx.stroke();
+        if (sim.planet.alive) {
+          ctx.save();
+          ctx.setLineDash([2, 4]);
+          ctx.strokeStyle = "rgba(217, 119, 87, 0.34)";
+          ctx.lineWidth = 1;
+          for (let i = 0; i < 3; i++) {
+            if (!sim.suns[i].alive) continue;
+            ctx.beginPath();
+            ctx.moveTo(planetScreen.x, planetScreen.y);
+            ctx.lineTo(sunScreen[i].x, sunScreen[i].y);
+            ctx.stroke();
+          }
+          ctx.restore();
         }
-        ctx.restore();
 
-        // Net force arrows on each Sun & Trisolaris
         sim.suns.forEach((s, i) => {
+          if (!s.alive) return;
           drawArrow(
             sunScreen[i].x,
             sunScreen[i].y,
             s.fx,
             s.fy,
             "#d97757",
-            hoveredSunIdx === i ? 60 : 44
+            44
           );
         });
-        drawArrow(
-          planetScreen.x,
-          planetScreen.y,
-          sim.planet.fx,
-          sim.planet.fy,
-          "#d97757",
-          34
-        );
+        if (sim.planet.alive) {
+          drawArrow(
+            planetScreen.x,
+            planetScreen.y,
+            sim.planet.fx,
+            sim.planet.fy,
+            "#d97757",
+            34
+          );
+        }
       }
 
-      // 3. Transient probes & sparks
       for (const pr of sim.probes) {
         const lifeFrac = Math.max(0, 1 - pr.ageMs / pr.maxAgeMs);
         const alpha = lifeFrac < 0.2 ? lifeFrac / 0.2 : 1;
@@ -568,30 +599,33 @@ export default function AristotleConstellation({
         ctx.restore();
       }
 
-      // 4. Draw the 3 Suns (100% opacity ASCII/Unicode art)
       sim.suns.forEach((s, i) => {
-        drawSun(s, sunScreen[i].x, sunScreen[i].y, hoveredSunIdx === i);
+        if (!s.alive) return;
+        drawSun(s, sunScreen[i].x, sunScreen[i].y, false);
       });
 
-      // Draw Trisolaris
-      ctx.save();
-      ctx.strokeStyle = "#d97757";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.arc(planetScreen.x, planetScreen.y, sim.planet.radius + 2, 0, Math.PI * 2);
-      ctx.stroke();
+      if (sim.planet.alive) {
+        ctx.save();
+        ctx.strokeStyle = "#d97757";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(
+          planetScreen.x,
+          planetScreen.y,
+          sim.planet.radius + 2,
+          0,
+          Math.PI * 2
+        );
+        ctx.stroke();
 
-      ctx.font = '600 14px "Georgia", "Times New Roman", serif';
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillStyle = hoveredPlanet ? "#d97757" : "#141413";
-      ctx.fillText(sim.planet.glyph, planetScreen.x, planetScreen.y);
-      if (hoveredPlanet) {
-        drawTargetBrackets(planetScreen.x, planetScreen.y, sim.planet.radius);
+        ctx.font = '600 14px "Georgia", "Times New Roman", serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#141413";
+        ctx.fillText(sim.planet.glyph, planetScreen.x, planetScreen.y);
+        ctx.restore();
       }
-      ctx.restore();
 
-      // 5. Shockwaves
       for (const sw of sim.shockwaves) {
         const t = Math.min(1, sw.ageMs / sw.maxAgeMs);
         const alpha = Math.max(0, 1 - t);
@@ -623,34 +657,6 @@ export default function AristotleConstellation({
           ctx.fillText(sw.label, sw.x, sw.y - sw.radius - 10);
         }
         ctx.restore();
-      }
-
-      // 6. Hover telemetry card
-      if (hoveredSunIdx !== null) {
-        const s = sim.suns[hoveredSunIdx];
-        drawHoverCard(
-          sunScreen[hoveredSunIdx].x,
-          sunScreen[hoveredSunIdx].y,
-          s.radius,
-          `${s.label} · ${s.glyph}`,
-          s.mass,
-          s.vx,
-          s.vy,
-          s.fx,
-          s.fy
-        );
-      } else if (hoveredPlanet) {
-        drawHoverCard(
-          planetScreen.x,
-          planetScreen.y,
-          sim.planet.radius,
-          `${sim.planet.label} · ${sim.planet.glyph}`,
-          0.01,
-          sim.planet.vx,
-          sim.planet.vy,
-          sim.planet.fx,
-          sim.planet.fy
-        );
       }
 
       if (!reducedMotion) {
@@ -720,67 +726,97 @@ export default function AristotleConstellation({
       />
 
       {!compact && (
-        <div
-          data-no-shatter="true"
-          className="absolute bottom-4 left-4 sm:bottom-6 sm:left-8 z-20 flex flex-wrap items-center gap-2"
-        >
-          <span
-            className={`px-2.5 py-1 rounded-md border font-mono-anthropic text-[10px] tracking-[0.12em] uppercase ${
-              era === "STABLE ERA"
-                ? "bg-[#faf9f5]/90 border-[#141413]/20 text-[#141413]/80"
-                : "bg-[#faf9f5]/90 border-[#d97757]/50 text-[#d97757]"
-            }`}
+        <>
+          {/* Bottom-Left Controls */}
+          <div
+            data-no-shatter="true"
+            className="absolute bottom-4 left-4 sm:bottom-6 sm:left-8 z-20 flex flex-wrap items-center gap-2 max-w-[70%]"
           >
-            {era}
-          </span>
-          <button
-            type="button"
-            onClick={handleCycleOrbit}
-            className="px-2.5 py-1 rounded-md border border-[#141413]/20 bg-[#faf9f5]/90 font-mono-anthropic text-[10px] tracking-[0.12em] uppercase text-[#141413]/75 hover:text-[#d97757] hover:border-[#d97757]/40 transition-colors cursor-pointer"
+            <button
+              type="button"
+              onClick={handleCycleOrbit}
+              className="px-2.5 py-1 rounded-md border border-[#141413]/20 bg-[#faf9f5]/90 font-mono-anthropic text-[10px] tracking-[0.12em] uppercase text-[#141413]/75 hover:text-[#d97757] hover:border-[#d97757]/40 transition-colors cursor-pointer"
+            >
+              Orbit: {CHOREOGRAPHY_LABELS[choreography]}
+            </button>
+            <button
+              type="button"
+              onClick={handleCycleFollow}
+              className="px-2.5 py-1 rounded-md border font-mono-anthropic text-[10px] tracking-[0.12em] uppercase transition-colors cursor-pointer bg-[#faf9f5]/90 border-[#d97757]/50 text-[#d97757]"
+            >
+              Follow: {FOLLOW_LABELS[followTarget]}
+            </button>
+            <button
+              type="button"
+              onClick={handleCyclePhysics}
+              className={`px-2.5 py-1 rounded-md border font-mono-anthropic text-[10px] tracking-[0.12em] uppercase transition-colors cursor-pointer ${
+                physicsMode !== "stable"
+                  ? "bg-[#faf9f5]/90 border-[#d97757]/50 text-[#d97757]"
+                  : "bg-[#faf9f5]/85 border-[#141413]/20 text-[#141413]/65 hover:text-[#141413]"
+              }`}
+            >
+              Physics: {PHYSICS_LABELS[physicsMode]}
+            </button>
+            <button
+              type="button"
+              onClick={handleReset}
+              className="px-2.5 py-1 rounded-md border border-[#141413]/20 bg-[#faf9f5]/85 font-mono-anthropic text-[10px] tracking-[0.12em] uppercase text-[#141413]/65 hover:text-[#d97757] hover:border-[#d97757]/40 transition-colors cursor-pointer"
+            >
+              Reset
+            </button>
+          </div>
+
+          {/* Bottom-Right Era Badge & Dynamic Ruler */}
+          <div
+            data-no-shatter="true"
+            className="absolute bottom-4 right-4 sm:bottom-6 sm:right-8 z-20 flex flex-col items-end gap-1.5"
           >
-            Orbit: {CHOREOGRAPHY_LABELS[choreography]}
-          </button>
-          <button
-            type="button"
-            onClick={handleCycleFollow}
-            className={`px-2.5 py-1 rounded-md border font-mono-anthropic text-[10px] tracking-[0.12em] uppercase transition-colors cursor-pointer ${
-              followTarget !== "off"
-                ? "bg-[#faf9f5]/90 border-[#d97757]/50 text-[#d97757]"
-                : "bg-[#faf9f5]/85 border-[#141413]/20 text-[#141413]/65 hover:text-[#141413]"
-            }`}
-          >
-            Follow: {FOLLOW_LABELS[followTarget]}
-          </button>
-          <button
-            type="button"
-            onClick={handleToggleAutoZoom}
-            className={`px-2.5 py-1 rounded-md border font-mono-anthropic text-[10px] tracking-[0.12em] uppercase transition-colors cursor-pointer ${
-              autoZoom
-                ? "bg-[#faf9f5]/90 border-[#d97757]/50 text-[#d97757]"
-                : "bg-[#faf9f5]/85 border-[#141413]/20 text-[#141413]/65 hover:text-[#141413]"
-            }`}
-          >
-            Zoom: {autoZoom ? "Auto" : "1x"}
-          </button>
-          <button
-            type="button"
-            onClick={handleToggleVectors}
-            className={`px-2.5 py-1 rounded-md border font-mono-anthropic text-[10px] tracking-[0.12em] uppercase transition-colors cursor-pointer ${
-              showVectors
-                ? "bg-[#faf9f5]/90 border-[#d97757]/50 text-[#d97757]"
-                : "bg-[#faf9f5]/85 border-[#141413]/20 text-[#141413]/65 hover:text-[#141413]"
-            }`}
-          >
-            Forces: {showVectors ? "On" : "Off"}
-          </button>
-          <button
-            type="button"
-            onClick={handleReset}
-            className="px-2.5 py-1 rounded-md border border-[#141413]/20 bg-[#faf9f5]/85 font-mono-anthropic text-[10px] tracking-[0.12em] uppercase text-[#141413]/65 hover:text-[#d97757] hover:border-[#d97757]/40 transition-colors cursor-pointer"
-          >
-            Reset
-          </button>
-        </div>
+            <span
+              className={`px-2.5 py-1 rounded-md border font-mono-anthropic text-[10px] tracking-[0.12em] uppercase ${
+                era === "STABLE ERA"
+                  ? "bg-[#faf9f5]/90 border-[#141413]/20 text-[#141413]/80"
+                  : "bg-[#faf9f5]/90 border-[#d97757]/50 text-[#d97757]"
+              }`}
+            >
+              {era}
+            </span>
+
+            <button
+              type="button"
+              onClick={() => {
+                setScaleUnit((u) => {
+                  const next = u === "AU" ? "km" : "AU";
+                  scaleUnitRef.current = next;
+                  return next;
+                });
+              }}
+              aria-label="Toggle distance unit between AU and kilometers"
+              className="group relative flex items-center gap-2.5 py-1 font-mono-anthropic text-[10px] tracking-[0.08em] text-[#141413]/85 hover:text-[#141413] transition-colors cursor-pointer focus:outline-none"
+            >
+              <span className="pointer-events-none absolute bottom-full right-0 mb-2 whitespace-nowrap rounded-md border border-[#141413]/15 bg-[#faf9f5]/95 px-2.5 py-1 text-[10px] tracking-[0.03em] text-[#141413] shadow-sm opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
+                {scaleUnit === "AU"
+                  ? "1 AU = Earth–Sun distance (~150M km) · Click for km"
+                  : "Cosmic scale in kilometers · Click for AU"}
+              </span>
+
+              <span
+                ref={scaleBarRef}
+                className="relative inline-flex items-end justify-between h-2 border-b-[1.5px] border-[#141413]/85"
+                style={{ width: "72px" }}
+              >
+                <span className="w-[1.5px] h-2 bg-[#141413]/85" />
+                <span className="w-px h-1 bg-[#141413]/45" />
+                <span className="w-px h-1.5 bg-[#141413]/60" />
+                <span className="w-px h-1 bg-[#141413]/45" />
+                <span className="w-[1.5px] h-2 bg-[#141413]/85" />
+              </span>
+
+              <span ref={scaleLabelRef} className="font-semibold">
+                50M km
+              </span>
+            </button>
+          </div>
+        </>
       )}
     </>
   );
