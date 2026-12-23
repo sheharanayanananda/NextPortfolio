@@ -234,15 +234,17 @@ export default function AristotleConstellation({
       ctx.restore();
     };
 
-    const drawSun = (s: SunBody, sx: number, sy: number, isHovered: boolean) => {
+    const drawSun = (
+      s: SunBody,
+      sx: number,
+      sy: number,
+      isHovered: boolean,
+      effectiveScale: number
+    ) => {
       ctx.save();
+      const r = s.radius * 0.78 * effectiveScale;
 
-      ctx.fillStyle = "#faf9f5";
-      ctx.beginPath();
-      ctx.arc(sx, sy, s.radius - 2, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.font = '500 10px "JetBrains Mono", monospace';
+      ctx.font = `500 ${Math.max(7, Math.round(9 * effectiveScale))}px "JetBrains Mono", monospace`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillStyle = "#d97757";
@@ -250,16 +252,16 @@ export default function AristotleConstellation({
         const a = s.phase + (k / CORONA_GLYPHS.length) * Math.PI * 2;
         ctx.fillText(
           CORONA_GLYPHS[k],
-          sx + Math.cos(a) * (s.radius + 3),
-          sy + Math.sin(a) * (s.radius + 3)
+          sx + Math.cos(a) * (r + 3),
+          sy + Math.sin(a) * (r + 3)
         );
       }
 
-      ctx.font = '600 20px "Georgia", "Times New Roman", serif';
+      ctx.font = `600 ${Math.max(10, Math.round(16 * effectiveScale))}px "Georgia", "Times New Roman", serif`;
       ctx.fillStyle = isHovered ? "#c6613f" : "#d97757";
       ctx.fillText(s.glyph, sx, sy);
 
-      if (isHovered) drawTargetBrackets(sx, sy, s.radius);
+      if (isHovered) drawTargetBrackets(sx, sy, r);
       ctx.restore();
     };
 
@@ -390,6 +392,10 @@ export default function AristotleConstellation({
 
       // 0. World-space Spacetime Fabric pure-dot matrix (28px at 1x, scales 1:1 with Auto-Zoom)
       const zoomRatio = baseScale > 0 ? scale / baseScale : 1;
+      const minDim = Math.min(width, height);
+      const bodyScale = Math.max(0.55, Math.min(1.05, minDim / 720));
+      const zoomFactor = Math.max(0.85, Math.min(1.2, Math.pow(zoomRatio, 0.35)));
+      const effectiveScale = bodyScale * zoomFactor;
       const baseGridSpacing = compact ? 32 : 28;
       const gridSpacing = Math.max(10, baseGridSpacing * zoomRatio);
       const worldOriginX = sim.camX * scale;
@@ -601,7 +607,7 @@ export default function AristotleConstellation({
 
       sim.suns.forEach((s, i) => {
         if (!s.alive) return;
-        drawSun(s, sunScreen[i].x, sunScreen[i].y, false);
+        drawSun(s, sunScreen[i].x, sunScreen[i].y, false, effectiveScale);
       });
 
       if (sim.planet.alive) {
@@ -612,13 +618,13 @@ export default function AristotleConstellation({
         ctx.arc(
           planetScreen.x,
           planetScreen.y,
-          sim.planet.radius + 2,
+          sim.planet.radius * effectiveScale + 2,
           0,
           Math.PI * 2
         );
         ctx.stroke();
 
-        ctx.font = '600 14px "Georgia", "Times New Roman", serif';
+        ctx.font = `600 ${Math.max(10, Math.round(13 * effectiveScale))}px "Georgia", "Times New Roman", serif`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillStyle = "#141413";
@@ -730,7 +736,7 @@ export default function AristotleConstellation({
           {/* Bottom-Left Controls */}
           <div
             data-no-shatter="true"
-            className="absolute bottom-4 left-4 sm:bottom-6 sm:left-8 z-20 flex flex-wrap items-center gap-2 max-w-[70%]"
+            className="hidden md:flex absolute bottom-4 left-4 sm:bottom-6 sm:left-8 z-20 flex-wrap items-center gap-2 max-w-[70%]"
           >
             <button
               type="button"
@@ -769,7 +775,7 @@ export default function AristotleConstellation({
           {/* Bottom-Right Era Badge & Dynamic Ruler */}
           <div
             data-no-shatter="true"
-            className="absolute bottom-4 right-4 sm:bottom-6 sm:right-8 z-20 flex flex-col items-end gap-1.5"
+            className="hidden md:flex absolute bottom-4 right-4 sm:bottom-6 sm:right-8 z-20 flex-col items-end gap-1.5"
           >
             <span
               className={`px-2.5 py-1 rounded-md border font-mono-anthropic text-[10px] tracking-[0.12em] uppercase ${

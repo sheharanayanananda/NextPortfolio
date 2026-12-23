@@ -95,7 +95,7 @@ export function getViewportTransform(
   const scale = compact
     ? Math.min(width * 0.3, height * 0.36)
     : Math.min(width * 0.31, height * 0.36);
-  return { cx, cy, scale: Math.max(90, scale) };
+  return { cx, cy, scale: Math.max(60, scale) };
 }
 
 export function createThreeBodyState(
