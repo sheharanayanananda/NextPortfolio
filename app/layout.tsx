@@ -4,135 +4,51 @@ import "./globals.css";
 import AnalyticsTracker from "./components/AnalyticsTracker";
 import CopyEmailToast from "./components/CopyEmailToast";
 
-const anthropicSans = localFont({
+const sansFont = localFont({
   src: [
-    // Roman (Normal)
     {
-      path: "../public/fonts/AnthropicSans-Roman-Web.latin.woff2",
-      weight: "300 800",
+      path: "../public/fonts/Inter-Variable-Roman.woff2",
+      weight: "100 900",
       style: "normal",
-      // @ts-ignore
-      unicodeRange: "U+0020-007F",
     },
     {
-      path: "../public/fonts/AnthropicSans-Roman-Web.latin1.woff2",
-      weight: "300 800",
-      style: "normal",
-      // @ts-ignore
-      unicodeRange: "U+00A0-00FF",
-    },
-    {
-      path: "../public/fonts/AnthropicSans-Roman-Web.symbols.woff2",
-      weight: "300 800",
-      style: "normal",
-      // @ts-ignore
-      unicodeRange: "U+2000-27FF",
-    },
-    // Italic
-    {
-      path: "../public/fonts/AnthropicSans-Italic-Web.latin.woff2",
-      weight: "300 800",
+      path: "../public/fonts/Inter-Variable-Italic.woff2",
+      weight: "100 900",
       style: "italic",
-      // @ts-ignore
-      unicodeRange: "U+0020-007F",
-    },
-    {
-      path: "../public/fonts/AnthropicSans-Italic-Web.latin1.woff2",
-      weight: "300 800",
-      style: "italic",
-      // @ts-ignore
-      unicodeRange: "U+00A0-00FF",
-    },
-    {
-      path: "../public/fonts/AnthropicSans-Italic-Web.symbols.woff2",
-      weight: "300 800",
-      style: "italic",
-      // @ts-ignore
-      unicodeRange: "U+2000-27FF",
     },
   ],
-  variable: "--font-anthropic-sans",
+  variable: "--font-local-sans",
   display: "swap",
   preload: true,
 });
 
-const anthropicSerif = localFont({
+const serifFont = localFont({
   src: [
-    // Roman (Normal)
     {
-      path: "../public/fonts/AnthropicSerif-Roman-Web.latin.woff2",
-      weight: "300 800",
+      path: "../public/fonts/Newsreader-Variable-Roman.woff2",
+      weight: "200 800",
       style: "normal",
-      // @ts-ignore
-      unicodeRange: "U+0020-007F",
     },
     {
-      path: "../public/fonts/AnthropicSerif-Roman-Web.latin1.woff2",
-      weight: "300 800",
-      style: "normal",
-      // @ts-ignore
-      unicodeRange: "U+00A0-00FF",
-    },
-    {
-      path: "../public/fonts/AnthropicSerif-Roman-Web.symbols.woff2",
-      weight: "300 800",
-      style: "normal",
-      // @ts-ignore
-      unicodeRange: "U+2000-27FF",
-    },
-    // Italic
-    {
-      path: "../public/fonts/AnthropicSerif-Italic-Web.latin.woff2",
-      weight: "300 800",
+      path: "../public/fonts/Newsreader-Variable-Italic.woff2",
+      weight: "200 800",
       style: "italic",
-      // @ts-ignore
-      unicodeRange: "U+0020-007F",
-    },
-    {
-      path: "../public/fonts/AnthropicSerif-Italic-Web.latin1.woff2",
-      weight: "300 800",
-      style: "italic",
-      // @ts-ignore
-      unicodeRange: "U+00A0-00FF",
-    },
-    {
-      path: "../public/fonts/AnthropicSerif-Italic-Web.symbols.woff2",
-      weight: "300 800",
-      style: "italic",
-      // @ts-ignore
-      unicodeRange: "U+2000-27FF",
     },
   ],
-  variable: "--font-anthropic-serif",
+  variable: "--font-local-serif",
   display: "swap",
   preload: true,
 });
 
-const anthropicMono = localFont({
+const monoFont = localFont({
   src: [
     {
-      path: "../public/fonts/AnthropicMono-Roman-Web.latin.woff2",
-      weight: "300 800",
+      path: "../public/fonts/JetBrainsMono-Variable-Roman.woff2",
+      weight: "100 800",
       style: "normal",
-      // @ts-ignore
-      unicodeRange: "U+0020-007F",
-    },
-    {
-      path: "../public/fonts/AnthropicMono-Roman-Web.latin1.woff2",
-      weight: "300 800",
-      style: "normal",
-      // @ts-ignore
-      unicodeRange: "U+00A0-00FF",
-    },
-    {
-      path: "../public/fonts/AnthropicMono-Roman-Web.symbols.woff2",
-      weight: "300 800",
-      style: "normal",
-      // @ts-ignore
-      unicodeRange: "U+2000-27FF",
     },
   ],
-  variable: "--font-anthropic-mono",
+  variable: "--font-local-mono",
   display: "swap",
   preload: true,
 });
@@ -195,7 +111,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`h-full scroll-smooth ${anthropicSans.variable} ${anthropicSerif.variable} ${anthropicMono.variable}`}>
+    <html lang="en" className={`h-full scroll-smooth ${sansFont.variable} ${serifFont.variable} ${monoFont.variable}`}>
       <body className="min-h-full flex flex-col">
         <script
           type="application/ld+json"
