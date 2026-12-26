@@ -54,7 +54,7 @@ export default function Home() {
               aria-hidden="true"
               className="absolute -inset-x-20 -inset-y-10 bg-[radial-gradient(closest-side,rgba(250,249,245,0.95)_0%,rgba(250,249,245,0.78)_48%,rgba(250,249,245,0.32)_76%,rgba(250,249,245,0)_100%)] pointer-events-none -z-10"
             />
-            Building apps that people love to use. Software Engineer and student at TAMK crafting fast mobile apps, simple web tools, and reliable real-time systems with care.
+            Software Engineer &amp; TAMK student in Tampere. Crafting thoughtful mobile apps, calm web tools, and reliable systems with human care.
           </p>
 
           {/* Inline contact icons: universal across all breakpoints */}
@@ -132,14 +132,18 @@ export default function Home() {
 
           <div className="space-y-8 text-xl leading-[1.7] text-[var(--text-secondary)]/80 font-sans-anthropic max-w-3xl mx-auto font-normal">
             <p>
-              I'm Thineth. I build and ship mobile and web applications from idea all the way to production. Whether stabilizing a platform for thousands of live users or managing a catalog with 50,000+ products, I turn complex technical challenges into smooth, reliable tools that people love to use.
+              I believe great software is less about chasing complexity and more about the quiet human judgment behind every decision: the taste, empathy, and curiosity that turn raw logic into something people genuinely enjoy using.
             </p>
             <p>
-              Teams often bring me in when a project is messy, fragile, or half-finished. With hands-on ownership across Flutter, Swift, Laravel, and Next.js, I step in, clear out technical debt, and transform tricky codebases into fast, dependable products that founders can trust.
+              Working across Swift, Flutter, Next.js, and Laravel, I build and refine mobile and web products from first sketch to production. Whether shaping a native app from scratch or bringing clarity to an existing codebase, I care deeply about craft that feels intentional, calm, and unmistakably human.
             </p>
 
-            <blockquote className="border-l-3 border-[var(--accent-rust)] pl-6 py-2 my-10 text-left italic font-serif-anthropic font-medium text-[var(--text-charcoal)] max-w-2xl mx-auto">
-              &ldquo;Success is not a destination, It’s a journey that most don’t realize.&rdquo;
+            <blockquote className="my-12 py-6 px-4 max-w-3xl mx-auto text-center">
+              <div className="w-10 h-px bg-[var(--accent-rust)]/60 mx-auto mb-5" />
+              <p className="italic font-serif-anthropic font-normal text-xl md:text-2xl leading-[1.5] text-[var(--text-charcoal)]">
+                &ldquo;Algorithms can imitate, but only a human soul can originate.&rdquo;
+              </p>
+              <div className="w-10 h-px bg-[var(--accent-rust)]/60 mx-auto mt-5" />
             </blockquote>
 
             <div className="pt-4 flex justify-center">

@@ -23,7 +23,7 @@ const FEATURES = [
     index: "03",
     title: "Zero-Clipboard Unicode Insertion",
     description:
-      "Inserts symbols straight at your cursor via CGEventKeyboardSetUnicodeString so NSPasteboard stays untouched—plus an explicit one-click Copy button on every row.",
+      "Inserts symbols straight at your cursor via CGEventKeyboardSetUnicodeString so NSPasteboard stays untouched, plus an explicit one-click Copy button on every row.",
   },
   {
     index: "04",
@@ -195,7 +195,7 @@ export default function AristotlePage() {
               className="font-serif-anthropic font-normal text-[var(--text-charcoal)] leading-[1.2]"
               style={{ fontSize: "clamp(1.5rem, 3.5vw, 2.5rem)" }}
             >
-              &ldquo;Summon Greek letters, calculus operators, and logic symbols anywhere on macOS with Option + Space—without losing focus or overwriting your clipboard.&rdquo;
+              &ldquo;Summon Greek letters, calculus operators, and logic symbols anywhere on macOS with Option + Space, without losing focus or overwriting your clipboard.&rdquo;
             </blockquote>
             <div className="border-t pt-6 border-[#d97757]/25">
               <div className="font-mono-anthropic text-[10px] tracking-[0.18em] uppercase text-[var(--text-charcoal)] leading-relaxed break-words">

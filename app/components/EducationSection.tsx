@@ -28,7 +28,7 @@ interface CertificationEntry {
 const PRIMARY_DEGREES: DegreeEntry[] = [
   {
     id: "tamk",
-    period: "08/2026 \u2014 Present",
+    period: "08/2026 \u2013 Present",
     isCurrent: true,
     institution: "Tampere University of Applied Sciences (TAMK)",
     degree: "Bachelor of Engineering in Software Engineering",
@@ -43,7 +43,7 @@ const PRIMARY_DEGREES: DegreeEntry[] = [
   },
   {
     id: "hnd",
-    period: "02/2023 \u2014 02/2025",
+    period: "02/2023 \u2013 02/2025",
     institution: "ESOFT Metro Campus",
     degree: "Pearson BTEC Level 5 HND in Software Engineering",
     location: "Gampaha, Sri Lanka",
@@ -72,7 +72,7 @@ const CERTIFICATIONS: CertificationEntry[] = [
     title: "Pearson Assured Diploma in IT",
     subtitle: "ESOFT Metro Campus \u00b7 Merit (1,200 Guided Hours)",
     meta: "Python \u00b7 SQL \u00b7 C# \u00b7 Networks & Hardware (Distinction)",
-    period: "2022 \u2014 2024",
+    period: "2022 \u2013 2024",
     verifiedUrl:
       "https://drive.google.com/file/d/14Mx1xfqCYiUH9z-i7SSDEb7MTd1bbPKd/view?usp=drive_link",
   },
@@ -80,7 +80,7 @@ const CERTIFICATIONS: CertificationEntry[] = [
     title: "Diploma in English",
     subtitle: "ESOFT Metro Campus",
     meta: "Business & Technical Communication \u00b7 15 Units",
-    period: "2022 \u2014 2023",
+    period: "2022 \u2013 2023",
     verifiedUrl:
       "https://drive.google.com/file/d/1cZVGt-vtf_1HPxMUTHoK-ZtRUtLXxY5J/view?usp=sharing",
   },

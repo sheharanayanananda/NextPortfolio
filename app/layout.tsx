@@ -25,13 +25,13 @@ const sansFont = localFont({
 const serifFont = localFont({
   src: [
     {
-      path: "../public/fonts/Newsreader-Variable-Roman.woff2",
-      weight: "200 800",
+      path: "../public/fonts/SourceSerif4-Variable-Roman.woff2",
+      weight: "200 900",
       style: "normal",
     },
     {
-      path: "../public/fonts/Newsreader-Variable-Italic.woff2",
-      weight: "200 800",
+      path: "../public/fonts/SourceSerif4-Variable-Italic.woff2",
+      weight: "200 900",
       style: "italic",
     },
   ],

@@ -24,7 +24,7 @@ export default function UpdatesSection() {
                 Aristotle
               </h3>
               <p className="font-serif-anthropic text-[15px] md:text-base text-[var(--text-charcoal)]/85 leading-relaxed">
-                Released v1.0 for macOS—a native menu-bar symbol picker triggered with Option + Space, featuring Fuse-Swift fuzzy search across 122+ symbols and zero-clipboard Unicode insertion.
+                Released v1.0 for macOS, a native menu-bar symbol picker triggered with Option + Space, featuring Fuse-Swift fuzzy search across 122+ symbols and zero-clipboard Unicode insertion.
               </p>
             </div>
             <div className="font-mono-anthropic text-[11px] text-[var(--text-secondary)]/70">

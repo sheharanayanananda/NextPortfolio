@@ -32,7 +32,7 @@ interface ExperienceEntry {
 const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
   {
     id: "unify",
-    period: "01/2026 \u2014 Present",
+    period: "01/2026 \u2013 Present",
     isCurrent: true,
     organization: "Freelance & Contract Based",
     role: "Software Engineer",
@@ -54,7 +54,7 @@ const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
   },
   {
     id: "dayz",
-    period: "05/2025 \u2014 06/2026",
+    period: "05/2025 \u2013 06/2026",
     organization: "DayZ Solutions (Pvt.) Ltd.",
     role: "Associate Software Engineer",
     location: "Nittambuwa, Sri Lanka",
@@ -83,7 +83,6 @@ const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
       },
       {
         name: "BusinessLabels.nl",
-        badge: "Full-Stack Rebuild",
         bullets: [
           "Rebuilt B2B e-commerce frontend in Next.js, React, and Tailwind CSS for 50,000+ catalog variations integrated with Laravel REST APIs, and executed Linux/PM2 production server migration.",
         ],
@@ -101,7 +100,7 @@ const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
   },
   {
     id: "freelance-early",
-    period: "08/2022 \u2014 06/2025",
+    period: "08/2022 \u2013 06/2025",
     organization: "Freelance & Client Projects",
     role: "Software Developer (Freelance)",
     location: "Remote / Sri Lanka",
